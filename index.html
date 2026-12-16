@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN" data-vante-loading>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Grid and reel links jump ahead. Closing a case starts a fresh intro at the hero.
+      const initialPath = location.pathname;
+      const view = new URLSearchParams(location.search).get('view');
+      const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+      const portfolioAnchors = ['#film-index', '#ribbon', '#about'];
+      let resetHero = false;
+      if (location.hash === '#project/webhub' || view === 'webhub') {
+        history.replaceState(null, '', './webhub/');
+      } else if (location.hash === '#project/aimi' || view === 'aimi') {
+        history.replaceState(null, '', './aimi/');
+      } else if (location.hash === '#project/smartreport') {
+        history.replaceState(null, '', './smartreport/');
+      } else if (view === 'work' || view === 'reel') {
+        const anchor = view === 'work' ? '#film-index' : '#ribbon';
+        history.replaceState(null, '', location.pathname + anchor);
+      } else if (view === 'top' || (!portfolioAnchors.includes(location.hash) && navigationType !== 'back_forward')) {
+        const home = new URL(location.href);
+        home.hash = '';
+        if (view === 'top') home.searchParams.delete('view');
+        if (home.href !== location.href) history.replaceState(null, '', home.pathname + home.search);
+        resetHero = true;
+      }
+      if (location.pathname !== initialPath && !resetHero) {
+        document.documentElement.removeAttribute('data-vante-loading');
+      }
+      // An explicit home section owns its landing position on a fresh load.
+      const anchoredView = portfolioAnchors.includes(location.hash);
+      if (resetHero || (anchoredView && navigationType !== 'back_forward')) {
+        const previousMode = history.scrollRestoration;
+        history.scrollRestoration = 'manual';
+        if (resetHero) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        window.addEventListener('pageshow', () => {
+          requestAnimationFrame(() => { history.scrollRestoration = previousMode; });
+        }, { once: true });
+      }
+    </script>
+    <meta name="theme-color" content="#0a0a0b" />
+    <meta name="description" content="陈江滔，AI 产品体验设计师，专注 B 端 SaaS 和 AI 工作流。代表项目包括 WebHub 建站与运营工作台、智述工程三维汇报工具，以及我为辅助设计搭建的 Proxima。" />
+    <title>陈江滔 | AI 产品与 B 端用户体验设计作品集</title>
+    <link rel="preload" as="font" href="/fonts/vante/inter-tight-latin.woff2" type="font/woff2" crossorigin />
+    <noscript>
+      <style>html:root[data-vante-loading]{overflow:auto}.vante-boot{display:none}</style>
+    </noscript>
+    <script type="module" crossorigin src="/assets/jsx-runtime-Wy9s6hX0.js"></script>
+    <script type="module" crossorigin src="/assets/close-button-Dn5wgp6V.js"></script>
+    <script type="module" crossorigin src="/assets/PortfolioBackground-BdinhMBr.js"></script>
+    <script type="module" crossorigin src="/assets/main-vmMdvKFh.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/close-button-BlJmDVE0.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-BDrn6K3T.css">
+  </head>
+  <body>
+    <div id="root">
+      <main class="vante-home vante-boot" aria-label="陈江滔，AI 产品与 B 端用户体验设计作品集">
+        <div class="vante-track" data-pending>
+          <header class="vante-top"><span class="portfolio-wordmark" aria-hidden="true"></span></header>
+          <div class="vante-stage">
+            <div class="vante-glow" aria-hidden="true"></div>
+            <div class="vante-cross" data-vante="cross">
+              <span class="vante-load-number" role="progressbar" aria-label="加载作品集"
+                aria-valuemin="1" aria-valuemax="100" aria-valuenow="1">1%</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <noscript>
+      <main class="vante-home">
+        <div class="vante-track">
+          <div class="vante-stage">
+            <h1 class="vante-heading"><span class="vante-line">陈江滔作品集</span></h1>
+            <div class="vante-stills">
+              <a href="/webhub/" aria-label="查看 WebHub 项目详情">
+                <img class="vante-full-frame" src="/media/vante/webhub-case-loop-f74d7cfe-preview.webp" alt="WebHub" />
+              </a>
+              <a href="/aimi/" aria-label="查看 AIMI 项目详情">
+                <img class="vante-full-frame" src="/media/vante/aimi-case-loop-e4a1eff7-preview.webp" alt="AIMI" />
+              </a>
+              <a href="/smartreport/" aria-label="查看 SmartReport 项目详情">
+                <img class="vante-full-frame" src="/media/vante/smartreport-case-loop-b93e39de-preview.webp" alt="SmartReport" />
+              </a>
+            </div>
+            
+          </div>
+        </div>
+      </main>
+    </noscript>
+  </body>
+</html>
