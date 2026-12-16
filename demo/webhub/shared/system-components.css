@@ -1,0 +1,1165 @@
+@import url("./proxima-webhub-tokens.css?v=20261012-design-system-v1");
+@import url("./design-system/tokens.css?v=ds25-project-status");
+@import url("./design-system/foundation-aliases.css?v=ds25-project-status");
+@import url("./data-table.css");
+@import url("./glass-surface.css?v=20261113-card-surface");
+
+/* Neutral controls placed on the translucent reading surface. */
+body[arco-theme="light"] .reference-frame.orbit-shell .frame-main {
+  --content-control-fill: color-mix(in srgb, var(--orbit-ref-gray-10) 5%, transparent);
+  --content-control-hover: color-mix(in srgb, var(--orbit-ref-gray-10) 16%, transparent);
+  --content-control-placeholder: var(--wh-color-text-secondary);
+}
+body[arco-theme="light"] .reference-frame.orbit-shell .frame-main :where(
+  .orbit-glass-card, .orbit-glass-panel, .orbit-object-card, .arco-card, .wp-surface,
+  .orbit-data-table, .arco-table, .arco-alert, .arco-drawer, .arco-modal, .arco-select-popup, .arco-dropdown-menu
+) {
+  --content-control-fill: initial;
+  --content-control-hover: initial;
+  --content-control-placeholder: initial;
+}
+
+
+/* Size classes are authoritative; contextual overrides below are explicit exceptions. */
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-topbar, .frame-main, .wa-panel) .arco-btn {
+  --sys-btn-height: 32px;
+  --sys-btn-radius: 8px;
+  --sys-btn-padding: 16px;
+  --sys-btn-font: 14px;
+  --sys-btn-line: 22px;
+  box-sizing: border-box;
+  height: var(--sys-btn-height) !important;
+  min-height: var(--sys-btn-height) !important;
+  padding: 0 var(--sys-btn-padding) !important;
+  border-radius: var(--sys-btn-radius) !important;
+  font-size: var(--sys-btn-font) !important;
+  line-height: var(--sys-btn-line) !important;
+  font-weight: 400;
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-topbar, .frame-main, .wa-panel) .arco-btn-text {
+  --sys-btn-padding: 8px;
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-topbar, .frame-main, .wa-panel) .arco-btn-size-small {
+  --sys-btn-height: 28px;
+  --sys-btn-radius: 4px;
+  --sys-btn-padding: 12px;
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-topbar, .frame-main, .wa-panel) .arco-btn-size-mini {
+  --sys-btn-height: 24px;
+  --sys-btn-radius: 4px;
+  --sys-btn-padding: 8px;
+  --sys-btn-font: 12px;
+  --sys-btn-line: 20px;
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-topbar, .frame-main, .wa-panel) .arco-btn-size-large {
+  --sys-btn-height: 36px;
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-topbar, .frame-main, .wa-panel) .arco-btn-text:is(.arco-btn-size-small, .arco-btn-size-mini) {
+  --sys-btn-padding: 6px;
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-topbar, .frame-main, .wa-panel) .arco-btn-shape-round {
+  --sys-btn-radius: 999px;
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-topbar, .frame-main, .wa-panel) .arco-btn-shape-circle {
+  --sys-btn-radius: 50%;
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-topbar, .frame-main, .wa-panel) .arco-btn:is(.arco-btn-icon-only, .arco-btn-shape-circle) {
+  --sys-btn-padding: 0px;
+  width: var(--sys-btn-height) !important;
+  min-width: var(--sys-btn-height) !important;
+  max-width: none !important;
+  flex-shrink: 0;
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-topbar, .frame-main, .wa-panel) .arco-btn-icon-only.arco-btn-text:not(.arco-btn-disabled):not([class*="arco-btn-status-"]) {
+  color: var(--color-text-2) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-topbar .arco-btn {
+  --sys-btn-padding: 0px;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .wo-actions .arco-btn-text {
+  --sys-btn-padding: 4px;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .wo-name-link {
+  --sys-btn-height: 22px;
+  --sys-btn-radius: 0px;
+  --sys-btn-padding: 0px;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.review-section-heading,.review-standard header,.wp-setting-card--reference header) > .arco-btn-text {
+  --sys-btn-height: 24px;
+  --sys-btn-padding: 0px;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .wo-judge.arco-btn {
+  border: 1px dashed var(--color-border-3) !important;
+  background: transparent !important;
+  color: var(--color-text-2) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .wo-judge.arco-btn:not(.arco-btn-disabled):hover {
+  background: var(--color-fill-3) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .auth-body .arco-btn[aria-pressed] {
+  --sys-btn-padding: 12px;
+  color: var(--color-text-2) !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .auth-body .arco-btn[aria-pressed="true"] {
+  color: var(--orbit-action-ink, var(--sys-action-ink)) !important;
+  background: var(--orbit-filter-selected, var(--sys-selected-wash)) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Theme-aware brand roles: readable ink, marker and filled action stay separate. */
+body[arco-theme] :is(.reference-frame.orbit-shell, .mobile-navigation-drawer) .frame-menu :is(.theme-source-icon, .sidebar-remix-icon, .arco-menu-icon-suffix),
+body[arco-theme] :is(.reference-frame.orbit-shell, .mobile-navigation-drawer) .frame-menu :is(.theme-source-icon, .sidebar-remix-icon, .arco-menu-icon-suffix) svg,
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-main, .frame-topbar, .wa-panel) .arco-btn .theme-source-icon {
+  color: inherit !important;
+  filter: none !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .arco-tabs-header-ink {
+  background: var(--orbit-color-brand-primary) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .arco-tabs-header-title-active {
+  color: var(--orbit-color-action-link) !important;
+}
+
+/* Shared active ink, not a new navigation layout. Rows stay 40px; line tabs stay 44px. */
+body[arco-theme] .reference-frame.orbit-shell .frame-menu .arco-menu-selected,
+body[arco-theme] .reference-frame.orbit-shell .frame-tabs .arco-tabs-header-title-active,
+body[arco-theme] .reference-frame.orbit-shell .frame-tabs .arco-tabs-header-title:not(.arco-tabs-header-title-disabled):hover {
+  color: var(--orbit-action-ink, var(--sys-action-ink)) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-menu .arco-menu-selected .arco-menu-item-inner {
+  color: inherit !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .arco-pagination-item {
+  border-radius: 8px !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .arco-pagination-item-active {
+  color: var(--orbit-action-ink, var(--sys-action-ink)) !important;
+  background: var(--orbit-filter-selected, var(--sys-selected-wash)) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .arco-pagination-item:not(.arco-pagination-item-disabled):hover {
+  color: var(--orbit-action-ink, var(--sys-action-ink)) !important;
+  background: var(--color-fill-2) !important;
+}
+
+/* One 32px outer field; nested inputs use its 30px content area, without double borders. */
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.arco-select, .arco-input-inner-wrapper, input.arco-input) {
+  --sys-field-height: 32px;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.arco-select-size-small, .arco-input-inner-wrapper-small, input.arco-input-size-small) {
+  --sys-field-height: 28px;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.arco-select-size-mini, .arco-input-inner-wrapper-mini, input.arco-input-size-mini) {
+  --sys-field-height: 24px;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.arco-select-size-large, .arco-input-inner-wrapper-large, input.arco-input-size-large) {
+  --sys-field-height: 36px;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.arco-select-view, .arco-input-inner-wrapper, input.arco-input) {
+  box-sizing: border-box;
+  height: var(--sys-field-height, 32px) !important;
+  min-height: var(--sys-field-height, 32px) !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .arco-input-inner-wrapper input.arco-input {
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  line-height: 22px !important;
+}
+body[arco-theme="light"] .reference-frame.orbit-shell .frame-main :is(
+  .arco-select:where(:not(.arco-select-focused, .arco-select-disabled, .arco-select-error, .arco-select-warning, .arco-select-no-border)) .arco-select-view,
+  .arco-input-inner-wrapper:where(:not(:focus-within, .arco-input-inner-wrapper-focus, .arco-input-inner-wrapper-disabled, .arco-input-inner-wrapper-error, .arco-input-inner-wrapper-warning)),
+  input.arco-input:where(:not(.arco-input-inner-wrapper *, :focus, :disabled, .arco-input-focus, .arco-input-disabled, .arco-input-error, .arco-input-warning)),
+  textarea.arco-textarea:where(:not(:focus, :disabled, .arco-textarea-focus, .arco-textarea-disabled, .arco-textarea-error, .arco-textarea-warning))
+):where(:not(.arco-form-item-status-success *)) {
+  background-color: var(--content-control-fill, var(--color-fill-2));
+  &:is(:hover, .arco-select:hover .arco-select-view) {
+    background-color: var(--content-control-hover, var(--color-fill-3));
+  }
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(input.arco-input, textarea.arco-textarea)::placeholder,
+body[arco-theme] .reference-frame.orbit-shell .frame-main .arco-select-view-placeholder {
+  color: var(--content-control-placeholder, var(--sys-placeholder-ink)) !important;
+  opacity: 1;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .arco-input-inner-wrapper:not(.arco-input-inner-wrapper-disabled):focus-within:where(:not(.arco-input-inner-wrapper-error, .arco-input-inner-wrapper-warning, .arco-form-item-status-success *)),
+body[arco-theme] .reference-frame.orbit-shell .frame-main .arco-select:not(.arco-select-disabled).arco-select-focused:where(:not(.arco-select-error, .arco-select-warning, .arco-form-item-status-success *)) .arco-select-view {
+  border-color: var(--orbit-action-ink, var(--sys-action-ink)) !important;
+  box-shadow: 0 0 0 2px var(--sys-focus-wash) !important;
+}
+
+/* Portals live outside the shell. Body tokens prevent their light/dark states drifting. */
+body:has(.reference-frame.orbit-shell) :is(.arco-select-popup, .arco-dropdown-menu) {
+  padding: 4px !important;
+  border: 1px solid var(--color-border-2) !important;
+  border-radius: 8px !important;
+  background: var(--color-bg-2) !important;
+  color: var(--color-text-1) !important;
+  font-size: 14px !important;
+  line-height: 22px !important;
+  box-shadow: var(--sys-popup-shadow) !important;
+}
+body:has(.reference-frame.orbit-shell) :is(.arco-select-option, .arco-dropdown-menu-item) {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 7px 12px !important;
+  border-radius: 4px !important;
+  font-size: 14px !important;
+  line-height: 22px !important;
+  font-weight: 400 !important;
+}
+body:has(.reference-frame.orbit-shell) :is(.arco-select-option-selected, .arco-dropdown-menu-item-selected):not(.arco-select-option-disabled):not(.arco-dropdown-menu-item-disabled) {
+  color: var(--sys-action-ink) !important;
+  background: var(--sys-selected-wash) !important;
+}
+body:has(.reference-frame.orbit-shell) :is(.arco-select-option-hover, .arco-dropdown-menu-item:not(.arco-dropdown-menu-item-disabled):hover) {
+  background: var(--color-fill-2) !important;
+}
+body:has(.reference-frame.orbit-shell) .arco-select-option-selected.arco-select-option-hover {
+  background: var(--sys-selected-wash) !important;
+}
+
+/* Keyboard focus does not change layout or draw an extra border around radio groups. */
+body[arco-theme] .reference-frame.orbit-shell :is(.arco-btn, .arco-tabs-header-title, .arco-pagination-item, .arco-menu-item, a):focus-visible,
+body:has(.reference-frame.orbit-shell) :is(.arco-select-option, .arco-dropdown-menu-item):focus-visible {
+  outline: 2px solid var(--orbit-action-ink, var(--sys-action-ink)) !important;
+  outline-offset: 2px !important;
+}
+
+/* Mobile navigation is also portaled outside the desktop shell. */
+body:has(.reference-frame.orbit-shell) .mobile-navigation-drawer .arco-menu-selected {
+  color: var(--sys-action-ink) !important;
+}
+body:has(.reference-frame.orbit-shell) .mobile-navigation-drawer .arco-menu-selected .arco-menu-item-inner {
+  color: inherit !important;
+}
+body:has(.reference-frame.orbit-shell) .mobile-navigation-drawer :is(.arco-menu-item, .arco-menu-inline-header):focus-visible {
+  outline: 2px solid var(--sys-action-ink) !important;
+  outline-offset: 2px !important;
+}
+
+/* Status variants receive the project palette from foundation-aliases.css. */
+body[arco-theme="light"] :is(.reference-frame.orbit-shell, .arco-drawer, .arco-modal)
+  .arco-btn-primary.arco-btn-status-danger:not(.arco-btn-disabled, :disabled, .arco-btn-loading):hover:not(:focus-visible) {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 42%);
+}
+body[arco-theme="light"] :is(.reference-frame.orbit-shell, .arco-drawer, .arco-modal)
+  .arco-btn-primary.arco-btn-status-danger:not(.arco-btn-disabled, :disabled, .arco-btn-loading):active:not(:focus-visible) {
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 42%);
+}
+
+body[arco-theme] :is(.reference-frame.orbit-shell .frame-main, .arco-drawer, .arco-modal, .wa-panel, .arco-dropdown-menu) .arco-tag {
+  --aux-tag-ink: var(--orbit-neutral-ink);
+  --aux-tag-wash: var(--orbit-neutral-wash);
+}
+body[arco-theme] :is(.reference-frame.orbit-shell .frame-main, .arco-drawer, .arco-modal, .wa-panel, .arco-dropdown-menu) .arco-tag:where(:not(.arco-tag-green, .arco-tag-lime, .arco-tag-orange, .arco-tag-gold, .arco-tag-red, .arco-tag-orangered)),
+body[arco-theme] .reference-frame.orbit-shell .frame-main #product-detail .arco-tag:where(:not(.arco-tag-green, .arco-tag-lime, .arco-tag-orange, .arco-tag-gold, .arco-tag-red, .arco-tag-orangered)) {
+  color: var(--aux-tag-ink) !important;
+  background-color: var(--aux-tag-wash) !important;
+}
+body[arco-theme] :is(.reference-frame.orbit-shell .frame-main, .arco-drawer, .arco-modal, .wa-panel, .arco-dropdown-menu) .arco-tag:where(:not(.arco-tag-green, .arco-tag-lime, .arco-tag-orange, .arco-tag-gold, .arco-tag-red, .arco-tag-orangered)) :is(.arco-tag-content, .arco-tag-close-btn) {
+  color: inherit !important;
+}
+body[arco-theme] :is(.reference-frame.orbit-shell .frame-main, .arco-drawer, .arco-modal, .wa-panel, .arco-dropdown-menu) .arco-tag:is(.arco-tag-arcoblue, .arco-tag-blue, .auth-status, .team-preset-tag) {
+  --aux-tag-ink: var(--orbit-info-ink);
+  --aux-tag-wash: var(--orbit-info-wash);
+}
+body[arco-theme] :is(.reference-frame.orbit-shell .frame-main, .arco-drawer, .arco-modal, .wa-panel, .arco-dropdown-menu) .arco-tag:is(.arco-tag-cyan) {
+  --aux-tag-ink: var(--orbit-cyan-ink);
+  --aux-tag-wash: var(--orbit-cyan-wash);
+}
+body[arco-theme] :is(.reference-frame.orbit-shell .frame-main, .arco-drawer, .arco-modal, .wa-panel, .arco-dropdown-menu) .arco-tag.arco-tag-purple {
+  --aux-tag-ink: var(--aux-purple-ink);
+  --aux-tag-wash: var(--aux-purple-wash);
+}
+body[arco-theme] :is(.reference-frame.orbit-shell .frame-main, .arco-drawer, .arco-modal, .wa-panel, .arco-dropdown-menu) .arco-tag:is(.arco-tag-magenta, .arco-tag-pink, .team-role-tag.is-operator) {
+  --aux-tag-ink: var(--orbit-pink-ink);
+  --aux-tag-wash: var(--orbit-pink-wash);
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .arco-tag.team-role-tag.is-admin {
+  --aux-tag-ink: var(--orbit-brand-ink);
+  --aux-tag-wash: var(--orbit-brand-wash);
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .arco-tag.review-change-log-kind:not(.is-fix) {
+  --aux-tag-ink: var(--orbit-brand-ink);
+  --aux-tag-wash: var(--orbit-brand-wash);
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .arco-tag[data-auxiliary-role="priority"] {
+  --aux-tag-ink: var(--orbit-brand-ink);
+  --aux-tag-wash: var(--orbit-brand-wash);
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .arco-tag[data-auxiliary-role="neutral"] {
+  --aux-tag-ink: var(--orbit-neutral-ink);
+  --aux-tag-wash: var(--orbit-neutral-wash);
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .arco-tag:is(.products-pro, .quota-plan) {
+  --aux-tag-ink: #fff;
+  --aux-tag-wash: transparent;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .arco-tag.team-self-tag {
+  --aux-tag-ink: #fff;
+  --aux-tag-wash: #4152f6;
+}
+
+/* The information variant follows the project's existing information palette. */
+body:has(.reference-frame.orbit-shell) :is(.arco-alert-info, .arco-message-info, .arco-notification-info) :is(.arco-alert-icon-wrapper, .arco-message-icon, .arco-notification-icon, .arco-alert-icon-wrapper svg) {
+  color: var(--wh-color-semantic-info-icon) !important;
+}
+
+/* Status text and indicators resolve to the same color in the light theme. */
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.overview-trend, .wo-note-success, .overview-health-value[data-state="positive"]) {
+  color: var(--orbit-success-ink) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .wo-note-warning {
+  color: var(--orbit-warning-ink) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .wo-note-danger {
+  color: var(--orbit-danger-ink) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .wo-note-priority {
+  color: var(--orbit-brand-ink) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .auth-scope-tag {
+  color: var(--orbit-neutral-ink) !important;
+  background-color: var(--orbit-neutral-wash) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .product-status.is-inherit {
+  color: var(--aux-purple-ink) !important;
+  background-color: var(--aux-purple-wash) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .product-status.is-share {
+  color: var(--orbit-cyan-ink) !important;
+  background-color: var(--orbit-cyan-wash) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .product-status:is(.is-none, .is-na) {
+  color: var(--orbit-neutral-ink) !important;
+}
+/* Intent is a business ranking, not failure/warning severity. Keep the existing class names. */
+body[arco-theme] .reference-frame.orbit-shell .frame-main .wo-intent-\009ad8 > i {
+  background-color: var(--orbit-color-brand-primary) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .wo-intent-\004e2d > i {
+  background-color: rgb(var(--aux-cyan-rgb)) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .wo-intent-\004f4e > i {
+  background-color: rgb(var(--aux-neutral-rgb)) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell,
+body[arco-theme] :is(.wa-panel, .arco-message, .arco-notification, .arco-dropdown-menu, .arco-select-popup) {
+  font-size: var(--wh-typography-body-md);
+  line-height: var(--wh-typography-line-height-body);
+  font-weight: var(--wh-font-weight-regular);
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main h1 {
+  font-size: var(--orbit-font-page) !important;
+  line-height: var(--orbit-line-page) !important;
+  font-weight: var(--orbit-font-weight-medium) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main h2 {
+  font-size: var(--orbit-font-section) !important;
+  line-height: var(--orbit-line-section) !important;
+  font-weight: var(--orbit-font-weight-medium) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.review-standard-title h2, .auth-name h3, .review-change-log-heading h3, .review-settings-identity h3) {
+  font-size: var(--orbit-font-body) !important;
+  line-height: var(--wh-typography-line-height-body) !important;
+  font-weight: var(--orbit-font-weight-medium) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(small, .wo-sub, .wo-path, .wo-metric-note, .figma-cell-text.is-secondary, .review-metric > small, .review-change-log-meta time, .products-actions > span, .products-quota > p) {
+  font-size: var(--orbit-font-caption) !important;
+  line-height: var(--orbit-line-caption) !important;
+  font-weight: var(--wh-font-weight-regular) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.wo-value > strong, .review-metric strong, .quota-card-number > strong, .overview-conversion strong, .overview-content strong) {
+  font-size: var(--orbit-font-kpi-compact) !important;
+  line-height: var(--orbit-line-kpi-compact) !important;
+  font-weight: var(--orbit-font-weight-medium) !important;
+  font-variant-numeric: tabular-nums;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.overview-donut-center > strong, .team-member-card dd) {
+  font-size: var(--orbit-font-page) !important;
+  line-height: var(--orbit-line-page) !important;
+  font-weight: var(--orbit-font-weight-medium) !important;
+  font-variant-numeric: tabular-nums;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.overview-native-value, .products-number strong) {
+  font-size: var(--orbit-font-section) !important;
+  line-height: var(--orbit-line-section) !important;
+  font-weight: var(--orbit-font-weight-medium) !important;
+  font-variant-numeric: tabular-nums;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.figma-table tbody th, .review-page table tbody th) {
+  font-weight: var(--wh-font-weight-regular) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.account-avatar, .team-avatar, .auth-avatar) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--orbit-font-section) !important;
+  line-height: 1 !important;
+  font-weight: var(--wh-font-weight-regular) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.arco-tag-content, .auth-summary > span > span, .auth-summary > span > strong),
+body[arco-theme] .mobile-navigation-drawer .arco-tag-content {
+  font-size: inherit !important;
+  line-height: inherit !important;
+  font-weight: inherit !important;
+}
+body[arco-theme] :is(.reference-frame.orbit-shell, .mobile-navigation-drawer) :is(.plan-tag, .quota-basic-plan) {
+  color: var(--aux-neutral-ink) !important;
+  background-color: var(--aux-neutral-wash) !important;
+  background-image: none !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .auth-status.expired {
+  --aux-tag-ink: var(--aux-neutral-ink);
+  --aux-tag-wash: var(--aux-neutral-wash);
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .product-status {
+  gap: 4px;
+  color: var(--aux-neutral-ink) !important;
+  background: var(--aux-neutral-wash) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .product-status.is-running {
+  color: var(--aux-success-ink) !important;
+  background: var(--aux-success-wash) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .product-status.is-inherit {
+  color: var(--aux-purple-ink) !important;
+  background: var(--aux-purple-wash) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .product-status.is-share {
+  color: var(--aux-cyan-ink) !important;
+  background: var(--aux-cyan-wash) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .product-status.is-na {
+  padding: 0 !important;
+  background: transparent !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .team-pending {
+  color: var(--wh-color-semantic-warning-foreground) !important;
+  background: var(--wh-color-semantic-warning-subtle) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .auth-summary {
+  gap: 4px;
+  flex-wrap: wrap;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .auth-summary > span {
+  color: var(--aux-neutral-ink) !important;
+  background: var(--aux-neutral-wash) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .wo-experiment i {
+  background: rgb(var(--aux-neutral-rgb)) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .wo-experiment i.is-active {
+  background: var(--wh-color-semantic-info) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .wo-experiment i.is-good {
+  background: var(--wh-color-semantic-success) !important;
+}
+/* Shared assistant controls use the same medium-size contract as page controls. */
+body[arco-theme] .reference-frame.orbit-shell .wa-panel-actions {
+  height: auto;
+  min-height: var(--orbit-control-height-medium);
+}
+body[arco-theme] .reference-frame.orbit-shell .wa-panel-actions .arco-btn {
+  flex-basis: var(--sys-btn-height);
+}
+body[arco-theme] .reference-frame.orbit-shell .wa-panel-actions .arco-checkbox {
+  height: auto;
+  min-height: var(--orbit-control-height-medium);
+}
+/* Approved follow-up: status chips wrap instead of shrinking or being clipped. */
+body[arco-theme] .reference-frame.orbit-shell .frame-main .wo-table .wo-status {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: 6px;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .wo-table .wo-status > :is(.arco-tag, .arco-btn) {
+  flex-shrink: 0;
+}
+
+body[arco-theme] .reference-frame.orbit-shell .frame-main table .product-status.is-na {
+  display: inline;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  font-size: var(--wh-typography-body-md) !important;
+  line-height: var(--wh-typography-line-height-body) !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+/* Pending review and optimization use the warning foreground. */
+body[arco-theme] .reference-frame.orbit-shell .frame-main .review-metric.is-attention strong,
+body[arco-theme] .reference-frame.orbit-shell .frame-main .overview-content .needs-attention {
+  color: var(--aux-warning-ink) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .review-metric strong.is-good {
+  color: var(--aux-success-ink) !important;
+}
+
+/* Project foundation adapter. Exact values belong to design-system/contract.json. */
+body[arco-theme],
+body[arco-theme] .reference-frame.orbit-shell,
+body[arco-theme] [data-orbit-color-scheme="light"] {
+  --color-text-1: var(--wh-color-text-primary) !important;
+  --color-text-2: var(--wh-color-text-secondary) !important;
+  --color-text-3: var(--wh-color-text-tertiary) !important;
+  --color-text-4: var(--wh-color-text-disabled) !important;
+  --color-bg-1: var(--wh-color-bg-canvas) !important;
+  --color-bg-2: var(--wh-color-bg-surface) !important;
+  --color-bg-3: var(--wh-color-bg-elevated) !important;
+  --color-bg-4: var(--wh-color-bg-elevated) !important;
+  --color-bg-5: var(--wh-color-bg-elevated) !important;
+  --color-bg-popup: var(--wh-color-bg-elevated) !important;
+  --color-fill-1: var(--wh-color-bg-subtle) !important;
+  --color-fill-2: var(--wh-color-bg-muted) !important;
+  --color-fill-3: var(--orbit-color-action-secondary-hover) !important;
+  --color-fill-4: var(--orbit-color-action-secondary-pressed) !important;
+  --color-border-1: var(--orbit-color-border-subtle) !important;
+  --color-border-2: var(--wh-color-border-default) !important;
+  --color-border-3: var(--orbit-color-border-strong) !important;
+  --color-border-4: var(--orbit-color-border-control) !important;
+  --color-primary-light-1: var(--orbit-color-interaction-selected) !important;
+  --color-primary-light-2: var(--orbit-color-interaction-pressed) !important;
+  --color-secondary: var(--wh-color-action-secondary) !important;
+  --color-secondary-hover: var(--orbit-color-action-secondary-hover) !important;
+  --color-secondary-active: var(--orbit-color-action-secondary-pressed) !important;
+  --color-secondary-disabled: var(--orbit-color-bg-disabled) !important;
+  --color-tooltip-bg: var(--orbit-color-bg-tooltip) !important;
+  --text-main: var(--wh-color-text-primary) !important;
+  --text-secondary: var(--wh-color-text-secondary) !important;
+  --text-muted: var(--wh-color-text-tertiary) !important;
+  --surface: var(--wh-color-bg-surface) !important;
+  --fill-secondary: var(--wh-color-bg-muted) !important;
+  --border: var(--wh-color-border-default) !important;
+  --brand-primary: var(--orbit-color-brand-primary) !important;
+  --primary-surface: var(--orbit-color-interaction-selected) !important;
+  --success-text: var(--wh-color-semantic-success-foreground) !important;
+  --success-surface: var(--wh-color-semantic-success-subtle) !important;
+  --avatar-bg: var(--orbit-color-avatar-bg) !important;
+  --plan-text: var(--wh-color-text-tertiary) !important;
+  --plan-gradient: var(--wh-color-bg-muted) !important;
+  --menu-hover: var(--orbit-color-interaction-hover) !important;
+  --control-hover: var(--orbit-color-interaction-hover) !important;
+  --control-pressed: var(--orbit-color-interaction-pressed) !important;
+  --focus-ring: var(--orbit-color-interaction-focus) !important;
+  --on-primary: var(--orbit-color-text-on-filled) !important;
+  --orbit-action-cell: var(--orbit-color-table-background) !important;
+  --orbit-action-cell-hover: var(--orbit-color-table-hover) !important;
+  --orbit-card-wash: var(--orbit-gradient-card-standard) !important;
+  --orbit-card-line: var(--orbit-color-bg-glass-border) !important;
+  --surface-card: var(--orbit-color-bg-glass) !important;
+  --surface-muted: var(--wh-color-bg-muted) !important;
+  --surface-card-border: var(--orbit-color-bg-glass-border) !important;
+  --orbit-standard-tag-height: var(--orbit-tag-height-medium) !important;
+  --orbit-standard-control-height: var(--orbit-control-height-medium) !important;
+  --orbit-standard-table-head-height: var(--orbit-table-header-height) !important;
+  --orbit-standard-table-head-shadow: var(--orbit-shadow-table-header) !important;
+  --wh-typography-body-md: var(--orbit-font-body);
+  --wh-typography-caption: var(--orbit-font-caption);
+  --wh-typography-heading-workspace: var(--orbit-font-page);
+  --wh-typography-heading-panel: var(--orbit-font-section);
+  --wh-typography-line-height-body: var(--orbit-line-body);
+  --wh-font-weight-regular: var(--orbit-font-weight-regular);
+  --orbit-font-kpi-compact: var(--orbit-font-kpi);
+  --orbit-line-kpi-compact: var(--orbit-line-kpi);
+  --font-family: var(--orbit-font-family);
+  --control-hit-touch: var(--orbit-hit-size-touch);
+}
+
+/* Body-level portals receive the same geometry, type and semantic colors. */
+body[arco-theme] {
+  color: var(--wh-color-text-primary);
+  font-family: var(--orbit-font-family);
+  font-size: var(--orbit-font-body);
+  line-height: var(--orbit-line-body);
+}
+body[arco-theme] :is(.arco-btn, .arco-input, .arco-select, .arco-radio, .arco-checkbox, .arco-pagination, .arco-message, .arco-notification, .arco-tooltip, .wa-panel) {
+  font-family: var(--orbit-font-family);
+  font-weight: var(--orbit-font-weight-regular);
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-main, .frame-topbar) .arco-btn:not(.arco-btn-disabled):not(:disabled):where(:not(.arco-btn-status-success, .arco-btn-status-warning, .arco-btn-status-danger)),
+body[arco-theme] :is(.wa-panel, .quota-price-floating) .arco-btn:not(.arco-btn-disabled):not(:disabled):where(:not(.arco-btn-status-success, .arco-btn-status-warning, .arco-btn-status-danger)) {
+  --sys-button-bg: var(--wh-color-action-secondary);
+  --sys-button-ink: var(--wh-color-text-secondary);
+  color: var(--sys-button-ink) !important;
+  background: var(--sys-button-bg) !important;
+  border-color: transparent !important;
+  font-weight: var(--orbit-font-weight-regular) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-main, .frame-topbar) .arco-btn-text:not(.arco-btn-disabled):not(:disabled),
+body[arco-theme] :is(.wa-panel, .quota-price-floating) .arco-btn-text:not(.arco-btn-disabled):not(:disabled) {
+  --sys-button-bg: transparent;
+  --sys-button-ink: var(--orbit-color-action-link);
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .arco-btn-secondary:not(.arco-btn-disabled):not(:disabled):where(:not(.arco-btn-status-success, .arco-btn-status-warning, .arco-btn-status-danger)) {
+  --sys-button-bg: var(--content-control-fill, var(--wh-color-action-secondary));
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-main, .frame-topbar) .arco-btn-secondary:not(.arco-btn-disabled):not(:disabled):hover {
+  --sys-button-bg: var(--content-control-hover, var(--orbit-color-action-secondary-hover));
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-main, .frame-topbar) .arco-btn-text:not(.arco-btn-disabled):not(:disabled):hover {
+  --sys-button-bg: var(--orbit-color-interaction-hover);
+  --sys-button-ink: var(--orbit-color-action-link-hover);
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-main, .frame-topbar) .arco-btn-text:not(.arco-btn-disabled):not(:disabled):active {
+  --sys-button-bg: var(--orbit-color-interaction-pressed);
+  --sys-button-ink: var(--orbit-color-action-link-pressed);
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-main, .frame-topbar) .arco-btn-primary:not(.arco-btn-disabled):not(:disabled),
+body[arco-theme] .wa-panel .arco-btn-primary:not(.arco-btn-disabled):not(:disabled) {
+  --sys-button-bg: var(--wh-color-action-primary);
+  --sys-button-ink: var(--orbit-color-text-on-filled);
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-main, .frame-topbar) .arco-btn-primary:not(.arco-btn-disabled):not(:disabled):hover,
+body[arco-theme] .wa-panel .arco-btn-primary:not(.arco-btn-disabled):not(:disabled):hover {
+  --sys-button-bg: var(--orbit-color-action-primary-hover);
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-main, .frame-topbar) .arco-btn-primary:not(.arco-btn-disabled):not(:disabled):active,
+body[arco-theme] .wa-panel .arco-btn-primary:not(.arco-btn-disabled):not(:disabled):active {
+  --sys-button-bg: var(--orbit-color-action-primary-pressed);
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-main, .frame-topbar) .arco-btn-icon-only.arco-btn-text:not(.arco-btn-disabled):not(:disabled) {
+  --sys-button-ink: var(--orbit-color-icon-default);
+}
+/* Topbar utility actions are neutral; the assistant brand artwork is unchanged. */
+body[arco-theme] .reference-frame.orbit-shell .frame-topbar .topbar-right .arco-btn-text:not(.arco-btn-disabled):not(:disabled) {
+  --sys-button-ink: var(--wh-color-text-secondary);
+  --sys-button-bg: transparent;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-topbar .topbar-right .arco-btn-text:not(.arco-btn-disabled):not(:disabled):hover {
+  --sys-button-ink: var(--wh-color-text-primary);
+  --sys-button-bg: var(--orbit-color-action-secondary-hover);
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-topbar .topbar-right .arco-btn-text:not(.arco-btn-disabled):not(:disabled):active {
+  --sys-button-ink: var(--wh-color-text-primary);
+  --sys-button-bg: var(--orbit-color-action-secondary-pressed);
+}
+
+body[arco-theme] .reference-frame.orbit-shell .frame-main .auth-body .arco-btn[aria-pressed]:not(.arco-btn-disabled):not(:disabled) {
+  --sys-button-bg: transparent;
+  --sys-button-ink: var(--wh-color-text-secondary);
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .auth-body .arco-btn[aria-pressed="true"]:not(.arco-btn-disabled):not(:disabled) {
+  --sys-button-bg: var(--orbit-color-interaction-segment-selected);
+  --sys-button-ink: var(--orbit-color-action-link);
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.frame-main, .frame-topbar) .arco-btn:is(.arco-btn-disabled, :disabled):where(:not(.arco-btn-status-success, .arco-btn-status-warning, .arco-btn-status-danger)) {
+  color: var(--wh-color-text-disabled) !important;
+  background: var(--orbit-color-bg-disabled) !important;
+  border-color: transparent !important;
+  opacity: 1;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main table .arco-btn-text {
+  --sys-btn-padding: var(--orbit-table-action-padding-x);
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.arco-btn, .arco-tag) > span {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* DS-19: passive metadata tags are compact; tables, versions and corner ribbons own their scenes. */
+body[arco-theme] .reference-frame.orbit-shell :is(.arco-tag, .product-status:not(.is-na), .auth-summary > span):where(:not(.team-self-tag, .team-pending)),
+body[arco-theme] :is(.arco-drawer, .arco-modal, .wa-panel, .arco-dropdown-menu, .arco-select-popup) .arco-tag:where(:not(.team-self-tag, .team-pending)) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  flex-shrink: 0;
+  height: var(--orbit-tag-height-compact) !important;
+  min-height: var(--orbit-tag-height-compact) !important;
+  max-height: none !important;
+  padding: 0 var(--orbit-tag-padding-compact-x) !important;
+  border: 0 !important;
+  border-radius: var(--orbit-radius-small) !important;
+  font-size: var(--orbit-font-caption) !important;
+  line-height: var(--orbit-line-caption) !important;
+  font-weight: var(--orbit-font-weight-regular) !important;
+  white-space: nowrap;
+}
+
+/* Medium is opt-in for a real interactive tag, never inferred from a passive role/status. */
+body[arco-theme] .reference-frame.orbit-shell .arco-tag[data-orbit-tag-size="medium"],
+body[arco-theme] :is(.arco-drawer, .arco-modal, .wa-panel, .arco-dropdown-menu, .arco-select-popup) .arco-tag[data-orbit-tag-size="medium"] {
+  height: var(--orbit-tag-height-medium) !important;
+  min-height: var(--orbit-tag-height-medium) !important;
+  padding: 0 var(--orbit-tag-padding-x) !important;
+  font-size: var(--orbit-font-body) !important;
+  line-height: var(--orbit-line-tag-medium) !important;
+}
+
+/* Restore the original inset corner ribbon instead of a floating four-rounded tag. */
+body[arco-theme] .reference-frame.orbit-shell .frame-main .team-member-card :is(.team-self-tag, .team-pending) {
+  position: absolute;
+  top: var(--orbit-micro-gap);
+  right: var(--orbit-micro-gap);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: var(--orbit-tag-height-compact) !important;
+  min-height: var(--orbit-tag-height-compact) !important;
+  max-height: var(--orbit-tag-height-compact) !important;
+  margin: 0 !important;
+  padding: 0 var(--orbit-tag-padding-x) !important;
+  border: 0 !important;
+  border-radius: var(--orbit-tag-corner-radius) !important;
+  font-size: var(--orbit-font-caption) !important;
+  line-height: var(--orbit-line-caption) !important;
+  font-weight: var(--orbit-font-weight-regular) !important;
+  white-space: nowrap;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .team-member-card .team-self-tag {
+  color: var(--orbit-color-tag-self-foreground) !important;
+  background: var(--orbit-color-tag-self-background) !important;
+}
+
+body[arco-theme] .reference-frame.orbit-shell :is(.plan-tag, .ai-plan-tag, .products-pro, .quota-plan, .quota-basic-plan, .team-self-tag, .team-pending, .review-change-log-token).arco-tag,
+body[arco-theme] .reference-frame.orbit-shell .team-pending,
+body[arco-theme] .mobile-navigation-drawer :is(.plan-tag, .ai-plan-tag) {
+  height: var(--orbit-tag-height-compact) !important;
+  min-height: var(--orbit-tag-height-compact) !important;
+  max-height: var(--orbit-tag-height-compact) !important;
+  font-size: var(--orbit-font-caption) !important;
+  line-height: var(--orbit-line-caption) !important;
+  font-weight: var(--orbit-font-weight-regular) !important;
+}
+/* Named table density: do not redefine non-table Arco medium geometry. */
+body[arco-theme] :is(.reference-frame.orbit-shell .frame-main, .arco-drawer, .arco-modal) table :is(.arco-tag, .product-status:not(.is-na)) {
+  height: var(--orbit-tag-height-table) !important;
+  min-height: var(--orbit-tag-height-table) !important;
+  max-height: none !important;
+  padding-inline: var(--orbit-tag-padding-x) !important;
+  font-size: var(--orbit-font-body) !important;
+  line-height: var(--orbit-line-tag-table) !important;
+  font-weight: var(--orbit-font-weight-regular) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.team-member-name, .team-role-name, .auth-name, .review-standard-title, .review-change-log-heading, .wo-status) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--orbit-tag-gap);
+  min-width: 0;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.team-member-main, .auth-card > header):not(.orbit-object-card-heading) {
+  height: auto !important;
+  min-height: 72px;
+  border: 0 !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .auth-summary > span {
+  max-width: 100%;
+  height: auto !important;
+  min-height: var(--orbit-tag-height-compact) !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .arco-tag.team-self-tag {
+  --aux-tag-ink: var(--orbit-color-tag-self-foreground);
+  --aux-tag-wash: var(--orbit-color-tag-self-background);
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.products-pro, .quota-plan, .ai-plan-tag),
+body[arco-theme] .mobile-navigation-drawer .ai-plan-tag {
+  background-image: var(--orbit-gradient-plan-pro) !important;
+  color: var(--orbit-color-text-on-filled) !important;
+}
+
+body[arco-theme] :is(.reference-frame.orbit-shell, .mobile-navigation-drawer) :is(.frame-menu, .topbar-site-context) .arco-tag.plan-tag {
+  color: var(--wh-color-text-secondary) !important;
+  background-color: color-mix(in srgb, var(--wh-color-border-default) 72%, transparent) !important;
+  background-image: none !important;
+}
+
+/* Functional SVGs inherit foreground; brand artwork and flags are not filtered. */
+body[arco-theme] .reference-frame.orbit-shell .frame-main .team-role-icon,
+body[arco-theme] .reference-frame.orbit-shell .frame-main .team-role-icon :is(svg, .source-icon) {
+  color: var(--orbit-color-icon-role) !important;
+  filter: none !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.arco-btn > .arco-icon, .arco-btn .source-icon, .team-role-icon, .team-role-icon svg, .product-status > svg, .products-site-toggle > svg) {
+  width: var(--orbit-icon-size-medium);
+  height: var(--orbit-icon-size-medium);
+  font-size: var(--orbit-icon-size-medium);
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+body[arco-theme] .reference-frame.orbit-shell :is(.account-avatar, .team-avatar, .auth-avatar) {
+  color: var(--orbit-color-avatar-text) !important;
+  background: var(--orbit-color-avatar-bg) !important;
+  font-size: var(--orbit-font-avatar) !important;
+  line-height: var(--orbit-line-avatar) !important;
+  font-weight: var(--orbit-font-weight-regular) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.team-role-name > strong, .team-member-name > strong, .quota-card h3, .wo-rule h3, .overview-task h3, .overview-detail-heading h3) {
+  font-size: var(--orbit-font-body) !important;
+  line-height: var(--orbit-line-body) !important;
+  font-weight: var(--orbit-font-weight-medium) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.team-member-copy > span, .team-role-count, .auth-identity > p, .quota-remaining, .quota-card-number > span, .overview-check-copy > p, .overview-detail-heading h3 > span, .overview-conversion-label, .review-standard-meta) {
+  font-size: var(--orbit-font-caption) !important;
+  line-height: var(--orbit-line-caption) !important;
+  font-weight: var(--orbit-font-weight-regular) !important;
+  color: var(--wh-color-text-tertiary);
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.figma-cell-text.is-secondary, .wo-sub, .wo-metric-note, .review-metric small) {
+  color: var(--wh-color-text-tertiary) !important;
+  font-weight: var(--orbit-font-weight-regular) !important;
+}
+/* Feedback spacing is shared with the existing workspace. */
+body[arco-theme] :is(.reference-frame.orbit-shell .frame-main, .arco-drawer, .arco-modal, .wa-panel) .arco-alert {
+  box-sizing: border-box;
+  min-height: var(--orbit-alert-min-height) !important;
+  height: auto !important;
+  padding: var(--orbit-alert-padding-y) var(--orbit-card-padding) !important;
+  border: 0 !important;
+  border-radius: var(--orbit-radius-control) !important;
+  align-items: center;
+  font-size: var(--orbit-font-body) !important;
+  line-height: var(--orbit-line-body) !important;
+}
+body[arco-theme] :is(.reference-frame.orbit-shell .frame-main, .arco-drawer, .arco-modal, .wa-panel) .arco-alert-info {
+  background-color: var(--aux-info-wash) !important;
+}
+:is(body[arco-theme="light"], body[arco-theme] [data-orbit-color-scheme="light"]) .arco-alert-warning {
+  background-color: var(--orbit-ref-orange-1);
+}
+body[arco-theme] :is(.reference-frame.orbit-shell .frame-main, .arco-drawer, .arco-modal, .wa-panel) .arco-alert-content-wrapper {
+  min-width: 0;
+}
+body[arco-theme] :is(.arco-alert-content, .arco-alert-title, .arco-alert-description, .arco-message-content, .arco-notification-content) {
+  font-size: var(--orbit-font-body) !important;
+  line-height: var(--orbit-line-body) !important;
+}
+body[arco-theme] :is(.arco-alert-info, .arco-message-info, .arco-notification-info) :is(.arco-alert-content, .arco-alert-title, .arco-alert-description, .arco-message-content, .arco-notification-content) {
+  color: var(--wh-color-text-primary) !important;
+}
+body[arco-theme] :is(.arco-message, .arco-notification):where(:not(.arco-message-success, .arco-message-warning, .arco-message-error, .arco-notification-success, .arco-notification-warning, .arco-notification-error)) {
+  background: var(--orbit-color-feedback-surface) !important;
+  box-shadow: var(--orbit-shadow-overlay);
+}
+body[arco-theme] .arco-tooltip-content {
+  color: var(--orbit-color-text-on-tooltip) !important;
+  background: var(--orbit-color-bg-tooltip) !important;
+}
+body[arco-theme] :is(.reference-frame.orbit-shell .frame-main, .arco-drawer, .arco-modal, .wa-panel) .arco-alert-action .arco-btn {
+  --sys-btn-height: var(--orbit-control-height-small);
+  --sys-btn-radius: var(--orbit-radius-small);
+  --sys-btn-padding: 12px;
+}
+body[arco-theme] :is(.reference-frame.orbit-shell .frame-main, .arco-drawer, .arco-modal, .wa-panel) :is(.arco-alert-icon-wrapper, .arco-alert-icon-wrapper svg) {
+  font-size: var(--orbit-icon-size-medium) !important;
+}
+body[arco-theme] :is(.reference-frame.orbit-shell .frame-main, .arco-drawer, .arco-modal, .wa-panel) .arco-alert-close-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--orbit-control-height-small);
+  height: var(--orbit-control-height-small);
+  border-radius: var(--orbit-radius-small);
+  font-size: var(--orbit-icon-size-medium);
+  transition: background-color var(--orbit-transition-duration) ease-out, color var(--orbit-transition-duration) ease-out;
+}
+body[arco-theme] :is(.reference-frame.orbit-shell .frame-main, .arco-drawer, .arco-modal, .wa-panel) .arco-alert-info .arco-alert-close-btn:hover {
+  background-color: var(--orbit-color-interaction-hover);
+}
+body[arco-theme] :is(.reference-frame.orbit-shell .frame-main, .arco-drawer, .arco-modal, .wa-panel) .arco-alert-close-btn:focus-visible {
+  outline: var(--orbit-focus-width) solid var(--orbit-color-interaction-focus);
+  outline-offset: calc(-1 * var(--orbit-focus-width));
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .quota-card.is-low :is(.quota-card-number > strong, .quota-remaining),
+body[arco-theme] .reference-frame.orbit-shell .frame-main .products-quota.is-low small,
+body[arco-theme] .reference-frame.orbit-shell .frame-main [data-quota-tone="warning"] .quota-alert-status {
+  color: var(--wh-color-semantic-warning-foreground) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main .quota-card.is-empty :is(.quota-card-number > strong, .quota-remaining),
+body[arco-theme] .reference-frame.orbit-shell .frame-main .products-quota.is-empty small,
+body[arco-theme] .reference-frame.orbit-shell .frame-main [data-quota-tone="danger"] .quota-alert-status {
+  color: var(--wh-color-semantic-danger-foreground) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.quota-track, .products-track) {
+  background: var(--orbit-color-progress-track) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.quota-track, .products-track) > i {
+  background: var(--orbit-color-progress-normal) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.quota-card, .products-quota).is-low :is(.quota-track, .products-track) > i {
+  background: var(--orbit-color-progress-warning) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.quota-card, .products-quota).is-empty :is(.quota-track, .products-track) > i {
+  background: var(--orbit-color-progress-danger) !important;
+}
+
+/* Selected navigation uses the same rules inside the mobile portal. */
+body[arco-theme] :is(.reference-frame.orbit-shell, .mobile-navigation-drawer) .frame-menu .arco-menu-selected {
+  color: var(--orbit-color-nav-selected-foreground) !important;
+  background: transparent !important;
+}
+body[arco-theme] :is(.reference-frame.orbit-shell, .mobile-navigation-drawer) .frame-menu .arco-menu-item.arco-menu-selected {
+  background: var(--orbit-color-nav-selected-background) !important;
+}
+/* Button radios share one segmented control style in pages and drawers. */
+body[arco-theme] .arco-radio-group-type-button {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  box-sizing: border-box;
+  block-size: var(--orbit-control-height-medium);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: var(--orbit-segment-padding);
+  border: 0;
+  border-radius: var(--orbit-segment-radius);
+  background: var(--wh-color-bg-muted);
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+body[arco-theme="light"] .arco-radio-group-type-button {
+  background: color-mix(in srgb, var(--orbit-ref-gray-10) 5%, transparent);
+}
+body[arco-theme] .arco-radio-group-type-button > .arco-radio-button {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  box-sizing: border-box;
+  block-size: var(--orbit-segment-item-height);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--orbit-segment-item-radius);
+  color: var(--wh-color-text-secondary);
+  font-size: var(--orbit-font-body);
+  font-weight: var(--orbit-font-weight-regular);
+  line-height: var(--orbit-line-body);
+  transition: background-color 100ms, color 100ms;
+}
+body[arco-theme] .arco-radio-group-type-button .arco-radio-button-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 100%;
+  padding-inline: var(--orbit-segment-item-padding-x);
+  color: inherit;
+  box-shadow: none;
+}
+/* Arco's option background extends past the track's corners. */
+body[arco-theme] .arco-radio-group-type-button > .arco-radio-button::after {
+  content: none;
+}
+body[arco-theme] .arco-radio-group-type-button > .arco-radio-button:not(:first-of-type)::before {
+  inset-inline-start: 0;
+  background-color: var(--orbit-color-border-subtle);
+}
+body[arco-theme] .arco-radio-group-type-button > .arco-radio-button:not(.arco-radio-checked, .arco-radio-disabled):hover {
+  background: var(--orbit-color-interaction-hover);
+  color: var(--wh-color-text-primary);
+}
+body[arco-theme] .arco-radio-group-type-button > .arco-radio-checked {
+  background: var(--orbit-color-interaction-segment-selected);
+  color: var(--orbit-color-action-link);
+  box-shadow: var(--orbit-shadow-segment-selected);
+}
+body[arco-theme] .arco-radio-group-type-button > .arco-radio-disabled {
+  color: var(--wh-color-text-disabled);
+}
+body[arco-theme] .arco-radio-group-type-button > .arco-radio-button:has(input:focus-visible) {
+  outline: 2px solid var(--orbit-color-interaction-focus);
+  outline-offset: -2px;
+}
+body[arco-theme] .arco-radio-group-type-button .arco-radio-button > input:focus-visible + .arco-radio-button-inner {
+  box-shadow: none;
+}
+@media (max-width: 760px) {
+  body[arco-theme] .reference-frame.orbit-shell .frame-main .arco-alert { flex-wrap: wrap; row-gap: 8px; }
+  body[arco-theme] .reference-frame.orbit-shell .frame-main .arco-alert-action { margin-left: auto; }
+  body[arco-theme] .reference-frame.orbit-shell .frame-topbar {
+    box-sizing: border-box;
+    padding: 6px 8px;
+    gap: 8px;
+  }
+  body[arco-theme] .reference-frame.orbit-shell .frame-topbar :is(.topbar-left, .topbar-right) { gap: 4px; }
+  body[arco-theme] .reference-frame.orbit-shell .frame-topbar .arco-btn {
+    --sys-btn-height: var(--orbit-hit-size-touch);
+  }
+  body[arco-theme] .reference-frame.orbit-shell .frame-topbar :is(.mobile-menu-control, .theme-control, .notification-control, .topbar-ai-control) {
+    width: var(--orbit-hit-size-touch) !important;
+    min-width: var(--orbit-hit-size-touch) !important;
+    flex-shrink: 0;
+  }
+  /* The assistant follows the content surface at compact widths as well. */
+  body[arco-theme] .reference-frame.orbit-shell .wa-panel {
+    background: var(--orbit-assistant-surface) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+    backdrop-filter: blur(18px) saturate(120%);
+  }
+  body[arco-theme] .reference-frame.orbit-shell .wa-panel-header { flex-wrap: wrap; gap: 8px; }
+  body[arco-theme] .reference-frame.orbit-shell .wa-resize { display: none; }
+  body[arco-theme] .reference-frame.orbit-shell .wa-panel .arco-btn {
+    --sys-btn-height: var(--orbit-hit-size-touch);
+  }
+  body[arco-theme] .reference-frame.orbit-shell .wa-panel-actions .arco-checkbox,
+  body[arco-theme] .reference-frame.orbit-shell .wa-panel :is(.wa-recommendations, .wa-choices) > button {
+    min-height: var(--orbit-hit-size-touch);
+  }
+}
+@media (pointer: coarse) {
+  body[arco-theme] .reference-frame.orbit-shell :is(.frame-main, .frame-topbar, .wa-panel) .arco-btn-icon-only {
+    --sys-btn-height: var(--orbit-hit-size-touch);
+    width: var(--orbit-hit-size-touch) !important;
+    min-width: var(--orbit-hit-size-touch) !important;
+    min-height: var(--orbit-hit-size-touch) !important;
+  }
+  body[arco-theme] .reference-frame.orbit-shell .frame-topbar :is(.mobile-menu-control, .theme-control, .notification-control, .topbar-ai-control) {
+    --sys-btn-height: var(--orbit-hit-size-touch);
+    width: var(--orbit-hit-size-touch) !important;
+    min-width: var(--orbit-hit-size-touch) !important;
+  }
+  body[arco-theme] .reference-frame.orbit-shell .wa-panel-actions .arco-checkbox,
+  body[arco-theme] .reference-frame.orbit-shell .wa-panel :is(.wa-recommendations, .wa-choices) > button {
+    min-height: var(--orbit-hit-size-touch);
+  }
+}
+
+
+/* Figma 1951:16713: plan identity badges, not business status tags. */
+.arco-tag.orbit-version-tag,
+body[arco-theme] :is(.reference-frame.orbit-shell, .mobile-navigation-drawer, .arco-dropdown-menu, .arco-select-popup) .arco-tag.orbit-version-tag[data-version-tier][data-version-variant] {
+  --version-tag-ink: var(--orbit-color-version-foreground);
+  --version-tag-wash: var(--orbit-color-version-paid-background);
+  --version-tag-image: none;
+  --aux-tag-ink: var(--version-tag-ink);
+  --aux-tag-wash: var(--version-tag-wash);
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: var(--orbit-tag-height-compact) !important;
+  min-height: var(--orbit-tag-height-compact) !important;
+  max-height: var(--orbit-tag-height-compact) !important;
+  padding: 0 var(--orbit-version-tag-padding-x) !important;
+  border: 0 !important;
+  border-radius: var(--orbit-radius-small) !important;
+  box-shadow: none !important;
+  font-family: var(--orbit-font-family) !important;
+  font-size: var(--orbit-font-caption) !important;
+  line-height: var(--orbit-line-caption) !important;
+  font-weight: var(--orbit-font-weight-medium) !important;
+  color: var(--version-tag-ink) !important;
+  background-color: var(--version-tag-wash) !important;
+  background-image: var(--version-tag-image) !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+  flex: 0 0 auto !important;
+}
+.arco-tag.orbit-version-tag[data-version-tier="basic"],
+body[arco-theme] :is(.reference-frame.orbit-shell, .mobile-navigation-drawer, .arco-dropdown-menu, .arco-select-popup) .arco-tag.orbit-version-tag[data-version-tier][data-version-variant][data-version-tier="basic"] {
+  --version-tag-ink: var(--orbit-color-version-basic-foreground);
+  --version-tag-wash: var(--orbit-color-version-basic-background);
+}
+.arco-tag.orbit-version-tag[data-version-tier="pro"],
+body[arco-theme] :is(.reference-frame.orbit-shell, .mobile-navigation-drawer, .arco-dropdown-menu, .arco-select-popup) .arco-tag.orbit-version-tag[data-version-tier][data-version-variant][data-version-tier="pro"] {
+  --version-tag-wash: transparent;
+  --version-tag-image: var(--orbit-gradient-plan-pro);
+}
+.arco-tag.orbit-version-tag[data-version-variant="third-party"],
+body[arco-theme] :is(.reference-frame.orbit-shell, .mobile-navigation-drawer, .arco-dropdown-menu, .arco-select-popup) .arco-tag.orbit-version-tag[data-version-tier][data-version-variant][data-version-variant="third-party"] {
+  --version-tag-ink: var(--orbit-color-version-third-paid-foreground);
+  --version-tag-wash: var(--orbit-color-version-third-paid-background);
+  --version-tag-image: none;
+}
+.arco-tag.orbit-version-tag[data-version-tier="basic"][data-version-variant="third-party"],
+body[arco-theme] :is(.reference-frame.orbit-shell, .mobile-navigation-drawer, .arco-dropdown-menu, .arco-select-popup) .arco-tag.orbit-version-tag[data-version-tier][data-version-variant][data-version-tier="basic"][data-version-variant="third-party"] {
+  --version-tag-ink: var(--orbit-color-version-third-basic-foreground);
+  --version-tag-wash: var(--orbit-color-version-third-basic-background);
+}
+.arco-tag.orbit-version-tag[data-version-tier="pro"][data-version-variant="third-party"],
+body[arco-theme] :is(.reference-frame.orbit-shell, .mobile-navigation-drawer, .arco-dropdown-menu, .arco-select-popup) .arco-tag.orbit-version-tag[data-version-tier][data-version-variant][data-version-tier="pro"][data-version-variant="third-party"] {
+  --version-tag-wash: transparent;
+  --version-tag-image: var(--orbit-gradient-version-third-pro-background);
+}
+.arco-tag.orbit-version-tag .orbit-version-tag-text,
+body[arco-theme] :is(.reference-frame.orbit-shell, .mobile-navigation-drawer, .arco-dropdown-menu, .arco-select-popup) .arco-tag.orbit-version-tag[data-version-tier][data-version-variant] :is(.arco-tag-content, .orbit-version-tag-text) {
+  font-family: inherit !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  font-weight: inherit !important;
+  letter-spacing: normal !important;
+  color: inherit !important;
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  @media (forced-colors: none) {
+    .arco-tag.orbit-version-tag[data-version-tier="pro"][data-version-variant="third-party"] .orbit-version-tag-text,
+    body[arco-theme] :is(.reference-frame.orbit-shell, .mobile-navigation-drawer, .arco-dropdown-menu, .arco-select-popup) .arco-tag.orbit-version-tag[data-version-tier][data-version-variant][data-version-tier="pro"][data-version-variant="third-party"] .orbit-version-tag-text {
+      background-image: var(--orbit-gradient-version-third-pro-text);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+}
+
+
+/* DS-12: utility controls retain neutral ink and real internal hover spacing. */
+body[arco-theme] .reference-frame.orbit-shell .frame-topbar :is(.product-control, .admin-control).arco-btn-text {
+  padding-inline: var(--orbit-topbar-action-padding-x) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-topbar .product-control.arco-btn-text:not(.arco-btn-disabled):not(:disabled) {
+  --sys-button-ink: var(--wh-color-text-secondary);
+  --sys-button-bg: transparent;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-topbar .product-control.arco-btn-text:not(.arco-btn-disabled):not(:disabled):hover {
+  --sys-button-ink: var(--wh-color-text-primary);
+  --sys-button-bg: var(--orbit-color-action-secondary-hover);
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-topbar .product-control.arco-btn-text:not(.arco-btn-disabled):not(:disabled):active {
+  --sys-button-ink: var(--wh-color-text-primary);
+  --sys-button-bg: var(--orbit-color-action-secondary-pressed);
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-topbar .product-control .product-name {
+  color: inherit !important;
+}
+
+/* Quota and attention cards use the Arco status surfaces. */
+body[arco-theme] .reference-frame.orbit-shell .frame-main .review-metric.is-attention,
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.quota-card, .products-quota).is-low {
+  background: var(--wh-color-semantic-warning-subtle) !important;
+  border-color: var(--wh-color-semantic-warning-border) !important;
+}
+body[arco-theme] .reference-frame.orbit-shell .frame-main :is(.quota-card, .products-quota).is-empty {
+  background: var(--wh-color-semantic-danger-subtle) !important;
+  border-color: var(--wh-color-semantic-danger-border) !important;
+}
+
+
+/* DS-14 / DS-17: page and product title statuses are compact secondary information. */
+body[arco-theme] .reference-frame.orbit-shell .frame-page-header .page-header-title-line > .arco-tag:not(.orbit-version-tag),
+body[arco-theme] .reference-frame.orbit-shell .frame-main .products-name > .products-running.arco-tag {
+  height: var(--orbit-tag-height-compact) !important;
+  min-height: var(--orbit-tag-height-compact) !important;
+  max-height: var(--orbit-tag-height-compact) !important;
+  padding: 0 var(--orbit-header-tag-padding-x) !important;
+  font-size: var(--orbit-font-caption) !important;
+  line-height: var(--orbit-line-caption) !important;
+  font-weight: var(--orbit-font-weight-regular) !important;
+  border-radius: var(--orbit-radius-small) !important;
+  align-self: center;
+}
+
+
+/* Search fields share a width, while toolbar composition follows available space. */
+body .reference-frame.orbit-shell .frame-main .orbit-search{width:240px;max-width:100%;flex-shrink:0}

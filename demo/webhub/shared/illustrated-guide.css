@@ -1,0 +1,50 @@
+.illustrated-guide{
+ --guide-surface:var(--wh-color-bg-surface);
+ --guide-brand:var(--orbit-color-brand-primary);
+ --guide-bg:color-mix(in srgb,var(--guide-brand) 3.5%,var(--guide-surface));
+ --guide-columns:minmax(0,1.04fr) minmax(0,1fr);
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ border-radius:var(--orbit-radius-card);
+ background:var(--guide-bg);
+ overflow:hidden;
+}
+.illustrated-guide-item{display:grid;grid-template-columns:var(--guide-columns);min-width:0}
+.illustrated-guide-copy{min-width:0;padding:30px 13px 14px 26px;overflow-wrap:anywhere}
+.illustrated-guide-index{display:block;font-size:12px;line-height:18px;color:var(--wh-color-text-tertiary);font-variant-numeric:tabular-nums}
+.illustrated-guide-copy h4{margin:13px 0 10px;font-size:16px;line-height:23px;font-weight:600;color:var(--wh-color-text-primary)}
+.illustrated-guide-copy>p{max-width:27em;font-size:13px;line-height:21px;color:var(--wh-color-text-secondary);white-space:pre-wrap}
+.illustrated-guide-sketch{
+ --guide-sketch-ink:color-mix(in srgb,var(--guide-brand) 56%,var(--guide-surface));
+ --guide-sketch-line:color-mix(in srgb,var(--guide-brand) 13%,var(--guide-surface));
+ --guide-sketch-fill:color-mix(in srgb,var(--guide-brand) 1%,var(--guide-surface));
+ position:relative;min-width:0;overflow:hidden;color:var(--guide-sketch-ink);pointer-events:none;
+}
+.illustrated-guide-sketch-window,.illustrated-guide-sketch-sheet{position:absolute;inset-inline:0 -18px;inset-block-end:-22px;min-height:132px;padding:13px;border:1px solid var(--guide-sketch-line);border-radius:10px;background:var(--guide-sketch-fill)}
+.illustrated-guide-sketch-window{inset-block-start:30px}
+.illustrated-guide-sketch-sheet{inset-block-start:105px}
+.illustrated-guide-sketch.is-form .illustrated-guide-sketch-window{inset-inline-start:23%}
+.illustrated-guide-sketch strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;line-height:18px;font-weight:500}
+.illustrated-guide-sketch-tabs{display:flex;align-items:center;gap:2px;width:max-content;max-width:100%;margin-top:11px;padding:3px;border-radius:5px;background:var(--guide-bg)}
+.illustrated-guide-sketch-tabs span{min-width:0;padding:2px 5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;line-height:13px}
+.illustrated-guide-sketch-tabs span:first-child{border-radius:3px;background:var(--guide-surface)}
+.illustrated-guide-sketch-rows{display:grid;gap:5px;margin-top:8px}
+.illustrated-guide-sketch-row,.illustrated-guide-sketch-input{display:flex;align-items:center;gap:8px;min-height:25px;padding:5px 7px;border:1px solid var(--guide-sketch-line);border-radius:5px}
+.illustrated-guide-sketch.is-tabs .illustrated-guide-sketch-rows{padding:7px 6px;border:1px solid var(--guide-sketch-line);border-radius:5px;background:var(--guide-bg)}
+.illustrated-guide-sketch.is-tabs .illustrated-guide-sketch-row{min-height:17px;padding:2px 4px;border:0}
+.illustrated-guide-sketch.is-list .illustrated-guide-sketch-row{min-height:34px}
+.illustrated-guide-sketch-input{max-width:116px;margin-top:8px}
+.illustrated-guide-sketch-row i,.illustrated-guide-sketch-input i,.illustrated-guide-sketch-menu i{display:block;width:65%;height:4px;border-radius:2px;background:var(--guide-sketch-line)}
+.illustrated-guide-sketch-row:nth-child(even) i{width:48%}
+.illustrated-guide-sketch .illustrated-guide-icon,.illustrated-guide-sketch-more{width:11px;height:11px;flex:none}
+.illustrated-guide-sketch .illustrated-guide-icon{color:color-mix(in srgb,var(--wh-color-text-secondary) 40%,var(--guide-surface))}
+.illustrated-guide-sketch-menu{position:absolute;inset-block-start:92px;inset-inline-end:4px;display:grid;gap:6px;max-width:92px;padding:7px 9px;border:1px solid var(--guide-sketch-line);border-radius:5px;background:var(--guide-bg);font-size:9px;line-height:13px}
+.illustrated-guide-sketch-menu span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+@container (max-width:859px){
+ .illustrated-guide{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:650px){
+ .illustrated-guide{grid-template-columns:minmax(0,1fr)}
+ .illustrated-guide-copy{padding:22px 13px 20px 20px}
+}

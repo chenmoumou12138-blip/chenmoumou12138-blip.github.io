@@ -1,0 +1,18 @@
+/* Shared header contract: optional description, status and actions are independent. */
+body .reference-frame.orbit-shell .frame-main>header.frame-page-header{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;justify-content:stretch;
+ column-gap:24px;row-gap:12px;padding:20px var(--page-padding-inline);height:auto;min-height:0;max-height:none;flex-shrink:0;text-align:left;box-sizing:border-box;
+}
+body .reference-frame.orbit-shell .frame-main>header.frame-page-header[data-actions="false"]{grid-template-columns:minmax(0,1fr)}
+.page-header-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.page-header-title-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:28px;min-width:0}
+body .orbit-shell .frame-page-header .page-header-title-line h1{margin:0;padding:0;font-size:20px;font-weight:500;line-height:28px;min-width:0;overflow-wrap:anywhere;color:var(--color-text-1)}
+.page-header-title-line>.arco-tag{flex:none;margin:0}
+body .orbit-shell .frame-page-header .page-header-description{margin:0;padding:0;font-size:14px;line-height:22px;font-weight:400;text-align:left;color:var(--color-text-3);overflow-wrap:anywhere;max-width:100%}
+.page-header-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;min-height:32px;justify-self:end}
+body .orbit-shell .frame-page-header .page-header-actions>.arco-btn{height:32px;flex-shrink:0;margin:0}
+@media(max-width:760px){body .reference-frame.orbit-shell .frame-main>header.frame-page-header{column-gap:16px}}
+@media(max-width:480px){body .reference-frame.orbit-shell .frame-main>header.frame-page-header{grid-template-columns:minmax(0,1fr)}.page-header-actions{justify-self:end;max-width:100%}}
+
+/* Tabs sit closer to the page title; standalone pages keep the full header rhythm. */
+body .reference-frame.orbit-shell .frame-main>header.frame-page-header:has(+ .frame-content > .frame-tabs){padding-bottom:12px}

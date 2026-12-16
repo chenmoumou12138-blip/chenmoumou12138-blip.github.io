@@ -1,0 +1,204 @@
+/*
+ * WebHub semantic token bridge for @arco-design/web-react 2.66.15.
+ *
+ * Arco exposes its theme variables on body. WebHub aliases must use the same
+ * scope so light/dark theme variables are available while tokens are resolved.
+ * Literal primitives are allowed only in this adapter file when Arco does not
+ * expose a stable CSS custom property for the required semantic domain.
+ */
+body {
+  /* Color: mapped to Arco runtime theme variables. */
+  --wh-color-bg-canvas: var(--color-bg-1);
+  --wh-color-bg-surface: var(--color-bg-2);
+  --wh-color-bg-elevated: var(--color-bg-popup);
+  --wh-color-bg-subtle: var(--color-fill-1);
+  --wh-color-bg-muted: var(--color-fill-2);
+  --wh-color-text-primary: var(--color-text-1);
+  --wh-color-text-secondary: var(--color-text-2);
+  --wh-color-text-tertiary: var(--color-text-3);
+  --wh-color-text-disabled: var(--color-text-4);
+  --wh-color-border-default: var(--color-border-2);
+  --wh-color-action-primary: rgb(var(--primary-6));
+  --wh-color-action-secondary: var(--color-fill-2);
+  /* Success, warning and danger are owned by design-system/tokens.css. */
+  --wh-color-semantic-info: rgb(var(--primary-6));
+  --wh-color-semantic-info-foreground: var(--wh-color-semantic-info);
+  --wh-color-semantic-info-icon: var(--wh-color-semantic-info);
+  --wh-color-semantic-info-border: color-mix(in srgb, var(--wh-color-semantic-info) 24%, transparent);
+  --wh-color-semantic-info-subtle: color-mix(in srgb, var(--wh-color-semantic-info) 8%, var(--wh-color-bg-surface));
+  --wh-color-semantic-active: var(--wh-color-semantic-info);
+  --wh-color-semantic-active-subtle: var(--wh-color-semantic-info-subtle);
+  --wh-color-semantic-normal: var(--wh-color-text-secondary);
+  --wh-color-semantic-normal-subtle: var(--wh-color-bg-muted);
+  --wh-gradient-ai-background: linear-gradient(135deg, rgb(var(--primary-6)), rgb(var(--purple-6)));
+  --wh-health-score-angle: 0deg;
+  --wh-platform-coverage: 0%;
+
+  /* Typography: WebHub-owned primitives aligned with Arco's default scale. */
+  --wh-typography-heading-page: 24px;
+  --wh-typography-heading-workspace: 20px;
+  --wh-typography-heading-section: 18px;
+  --wh-typography-heading-panel: 16px;
+  --wh-typography-body-md: 14px;
+  --wh-typography-body-sm: 13px;
+  --wh-typography-label-md: 14px;
+  --wh-typography-label-sm: 13px;
+  --wh-typography-caption: 12px;
+  --wh-typography-line-height-body: 22px;
+  --wh-line-height-heading: 1.4;
+  --wh-line-height-kpi: 1.2;
+  --wh-font-weight-regular: 400;
+  --wh-font-weight-semibold: 600;
+  --wh-letter-spacing-label: 0.02em;
+  --wh-typography-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --wh-typography-numeric-kpi: 28px;
+
+  /* Spacing: 4px primitive scale; page and section structure follows an 8px rhythm. */
+  --wh-spacing-page-md: 32px;
+  --wh-spacing-page-lg: 40px;
+  --wh-spacing-section-md: 24px;
+  --wh-spacing-panel-md: 20px;
+  --wh-spacing-component-md: 16px;
+  --wh-spacing-component-sm: 12px;
+  --wh-spacing-stack-xs: 4px;
+  --wh-spacing-form-field-gap: 20px;
+  --wh-spacing-table-cell-x: 16px;
+  --wh-spacing-builder-gutter: 16px;
+
+  /* Control sizing: aligned with Arco's compact and default button geometry. */
+  --wh-control-height-sm: 28px;
+  --wh-control-height-md: 32px;
+  --wh-control-height-lg: 40px;
+
+  /* Radius: WebHub-owned primitives; foundation controls retain Arco styling. */
+  --wh-radius-control-sm: 2px;
+  --wh-radius-control-md: 4px;
+  --wh-radius-surface-md: 6px;
+  --wh-radius-overlay-md: 6px;
+  --wh-radius-pill: 999px;
+  --wh-radius-none: 0;
+
+  /* Shadow: WebHub-owned elevation presets. */
+  --wh-shadow-surface-sm: 0 1px 4px rgba(0, 0, 0, 0.08);
+  --wh-shadow-dropdown: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --wh-shadow-popover: 0 6px 18px rgba(0, 0, 0, 0.14);
+  --wh-shadow-drawer: -8px 0 24px rgba(0, 0, 0, 0.14);
+  --wh-shadow-modal: 0 12px 32px rgba(0, 0, 0, 0.16);
+  --wh-shadow-floating-toolbar: 0 6px 18px rgba(0, 0, 0, 0.14);
+
+  /* Border. */
+  --wh-border-default: var(--color-border-2);
+  --wh-border-subtle: var(--color-border-1);
+  --wh-border-strong: var(--color-border-3);
+  --wh-border-focus: rgb(var(--primary-6));
+  --wh-border-danger: var(--orbit-color-danger-field-border);
+  --wh-border-selected: rgb(var(--primary-6));
+  --wh-border-canvas-guide: var(--color-border-3);
+  --wh-border-divider: var(--color-border-1);
+
+  /* Motion: WebHub-owned timing primitives. */
+  --wh-motion-quick-fade: 120ms;
+  --wh-motion-overlay-enter: 180ms;
+  --wh-motion-drawer-enter: 240ms;
+  --wh-motion-panel-collapse: 180ms;
+  --wh-motion-skeleton-shimmer: 1200ms;
+  --wh-motion-progress-linear: 240ms;
+  --wh-motion-canvas-zoom: 180ms;
+  --wh-motion-reduced: 1ms;
+
+  /* Layout: generic and approved high-fidelity admin contracts. */
+  --wh-layout-admin-shell: var(--color-bg-1);
+  --wh-layout-admin-header-height: 56px;
+  --wh-layout-admin-sidebar-width: 240px;
+  --wh-layout-admin-hf-header-height: 48px;
+  --wh-layout-admin-hf-sidebar-expanded: 192px;
+  --wh-layout-admin-hf-sidebar-collapsed: 56px;
+  --wh-layout-admin-hf-module-width: 224px;
+  --wh-layout-admin-hf-page-padding-x: 40px;
+  --wh-layout-admin-hf-page-padding-top: 24px;
+  --wh-layout-growth-topbar-height: 56px;
+  --wh-layout-growth-canvas-gutter: 20px;
+  --wh-layout-growth-collapsed-start: 4px;
+  --wh-layout-growth-copilot-width: 360px;
+  --wh-layout-growth-copilot-gap: 8px;
+  --wh-layout-growth-copilot-toggle-width: 16px;
+  --wh-layout-growth-copilot-toggle-height: 64px;
+  --wh-layout-growth-copilot-heading-height: 32px;
+  --wh-layout-growth-copilot-greeting-height: 118px;
+  --wh-layout-growth-copilot-tabs-height: 40px;
+  --wh-layout-growth-copilot-decision-height: 74px;
+  --wh-layout-growth-copilot-collaboration-height: 138px;
+  --wh-layout-growth-copilot-composer-height: 74px;
+  --wh-layout-growth-navigation-expanded: 200px;
+  --wh-layout-growth-navigation-collapsed: 48px;
+  --wh-layout-page-max-width: 1440px;
+  --wh-layout-page-content-grid: 24px;
+  --wh-layout-dashboard-grid: 24px;
+  --wh-layout-form-max-width: 960px;
+  --wh-layout-table-density: 16px;
+  --wh-layout-builder-shell: var(--color-bg-1);
+  --wh-layout-builder-resizable-panel: 336px;
+
+  /* Z-index: WebHub-owned semantic layer scale. */
+  --wh-zindex-base: 0;
+  --wh-zindex-content: 1;
+  --wh-zindex-header: 100;
+  --wh-zindex-sidebar: 90;
+  --wh-zindex-panel: 80;
+  --wh-zindex-dropdown: 1000;
+  --wh-zindex-popover: 1010;
+  --wh-zindex-drawer: 1100;
+  --wh-zindex-modal: 1200;
+  --wh-zindex-toast: 1300;
+  --wh-zindex-tooltip: 1400;
+
+  /* Panel. */
+  --wh-panel-bg: var(--color-bg-2);
+  --wh-panel-border: var(--color-border-2);
+  --wh-panel-header-height: 40px;
+  --wh-panel-body-padding: 20px;
+  --wh-panel-footer-padding: 20px;
+  --wh-panel-width-sm: 240px;
+  --wh-panel-width-md: 336px;
+  --wh-panel-width-lg: 480px;
+  --wh-panel-width-xl: 600px;
+  --wh-panel-width-2xl: 840px;
+  --wh-panel-collapsed-width: 40px;
+  --wh-panel-resizer-hit-area: 8px;
+  --wh-panel-active-border: rgb(var(--primary-6));
+
+  /* Growth Copilot shell. */
+  --wh-gradient-growth-shell-background: linear-gradient(135deg, #f2f6ff 0%, #f3efff 48%, #effcfc 100%);
+  --wh-gradient-growth-copilot-background: linear-gradient(160deg, rgba(240, 246, 255, 0.96) 0%, rgba(242, 248, 255, 0.96) 56%, rgba(250, 240, 255, 0.94) 100%);
+  --wh-color-growth-copilot-mark-pink: #f03cad;
+  --wh-color-growth-copilot-mark-blue: #1ea7fd;
+  --wh-color-growth-copilot-mark-green: #36d399;
+  --wh-color-growth-copilot-mark-yellow: #ffc53d;
+
+  /* Canvas. */
+  --wh-canvas-workspace-bg: var(--color-bg-1);
+  --wh-canvas-stage-bg: var(--color-fill-1);
+  --wh-canvas-artboard-bg: var(--color-bg-2);
+  --wh-canvas-grid-line: var(--color-border-1);
+  --wh-canvas-selection-border: rgb(var(--primary-6));
+  --wh-canvas-selection-handle: rgb(var(--primary-6));
+  --wh-canvas-guide-line: var(--color-border-3);
+  --wh-canvas-drop-indicator: rgb(var(--primary-6));
+  --wh-canvas-locked-overlay: var(--color-fill-3);
+  --wh-canvas-zoom-control: var(--color-bg-2);
+  --wh-canvas-empty-bg: var(--color-bg-1);
+
+  /* AI Status. */
+  --wh-ai-status-idle: var(--color-text-2);
+  --wh-ai-status-generating: linear-gradient(135deg, rgb(var(--primary-6)), rgb(var(--purple-6)));
+  --wh-ai-status-review: var(--wh-color-semantic-warning-foreground);
+  --wh-ai-status-success: var(--wh-color-semantic-success-foreground);
+  --wh-ai-status-warning: var(--wh-color-semantic-warning-foreground);
+  --wh-ai-status-error: var(--wh-color-semantic-danger-foreground);
+  --wh-ai-status-blocked: var(--wh-color-semantic-danger-foreground);
+  --wh-ai-status-applying: rgb(var(--primary-6));
+  --wh-ai-confidence-high: var(--wh-color-semantic-success-foreground);
+  --wh-ai-confidence-medium: var(--wh-color-semantic-warning-foreground);
+  --wh-ai-confidence-low: var(--wh-color-semantic-danger-foreground);
+  --wh-ai-feedback-safe-notice: rgb(var(--primary-6));
+}

@@ -1,0 +1,509 @@
+/* First-level page consistency, 2026-09-23. Preserve page composition and semantic states. */
+body .reference-frame.orbit-shell .frame-content{font-size:14px;line-height:22px;color:var(--color-text-1)}
+body .reference-frame.orbit-shell .page-header-title-line h1{font-size:20px;line-height:28px;font-weight:500}
+body .reference-frame.orbit-shell :is(.products-section-heading,.quota-section-title,.team-section-header,.overview-section-heading,.review-section-heading) h2{font-size:16px;line-height:24px;font-weight:500;margin:0}
+body .reference-frame.orbit-shell :is(.team-section-header,.overview-section-heading,.review-section-heading){display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+body .reference-frame.orbit-shell :is(.team-section-header,.review-section-heading) p{font-size:12px;line-height:20px;color:var(--color-text-3)}
+body .reference-frame.orbit-shell :is(.page-header-actions,.team-section-header)>.arco-btn{height:32px;min-height:32px;font-size:14px;line-height:22px;flex-shrink:0}
+body .reference-frame.orbit-shell :is(.quota-card header,.quota-banner-heading,.products-usage-heading,.overview-detail-heading,.review-section-heading,.review-standard header) .arco-btn-text{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:24px;min-height:24px;padding:0;font-size:14px;line-height:22px;white-space:nowrap}
+body .reference-frame.orbit-shell :is(.quota-card header,.quota-banner-heading,.products-usage-heading,.overview-detail-heading,.review-section-heading,.review-standard header) .arco-btn-text>span{font-size:inherit;line-height:inherit;color:inherit}
+body .reference-frame.orbit-shell :is(.team-section-header,.review-standards-intro) .arco-btn:not(:disabled)>span{color:inherit;font-size:inherit}
+body .reference-frame.orbit-shell :is(.quota-card,.team-role-card,.auth-card,.review-standard){min-width:0}
+body .reference-frame.orbit-shell :is(.quota-card header,.review-standard header){align-items:center;gap:8px}
+body .reference-frame.orbit-shell .figma-check-table :is(td,th){vertical-align:middle}
+body .reference-frame.orbit-shell .figma-check-table td .figma-cell-text{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+body .reference-frame.orbit-shell .figma-check-table .figma-check-time{white-space:nowrap;font-size:14px;line-height:22px}
+body .reference-frame.orbit-shell .figma-review-page .review-metric small{white-space:normal;overflow:visible;text-overflow:clip;margin:0;font-size:12px;line-height:20px}
+body .reference-frame.orbit-shell .figma-review-page .review-metric{height:auto;min-height:128px}
+body .reference-frame.orbit-shell .review-standard-title .arco-tag{flex-shrink:0}
+@media(max-width:760px){body .reference-frame.orbit-shell :is(.team-section-header,.overview-section-heading,.review-section-heading){gap:12px}body .reference-frame.orbit-shell .review-standard header{align-items:flex-start}}
+
+/* Standards history: continuous timeline, aligned dates and release headings. */
+body .reference-frame.orbit-shell .review-change-log{border:0;border-radius:0;background:transparent;overflow:visible;padding:4px 0;margin:0}
+body .reference-frame.orbit-shell .review-change-log>li{position:relative;display:grid;grid-template-columns:136px minmax(0,1fr);column-gap:16px;padding:0 0 28px;min-height:0;border:0}
+body .reference-frame.orbit-shell .review-change-log>li::before{content:"";position:absolute;left:152px;top:11px;bottom:-11px;width:1px;background:var(--color-border-2)}
+body .reference-frame.orbit-shell .review-change-log>li:last-child{padding-bottom:0}
+body .reference-frame.orbit-shell .review-change-log>li:last-child::before{display:none}
+body .reference-frame.orbit-shell .review-change-log>li>time{font-size:14px;line-height:22px;color:var(--color-text-2);padding:0;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+body .reference-frame.orbit-shell .review-change-log-content{position:relative;min-height:0;padding:0 0 0 24px;border:0}
+body .reference-frame.orbit-shell .review-change-log-dot{display:block;position:absolute;left:-4px;top:7px;width:9px;height:9px;box-sizing:border-box;border:2px solid var(--color-text-4);border-radius:50%;background:var(--color-bg-2);box-shadow:none}
+body .reference-frame.orbit-shell .review-change-log>li.is-current .review-change-log-dot{border-color:rgb(var(--primary-6));background:rgb(var(--primary-6));box-shadow:0 0 0 4px var(--color-primary-light-1)}
+body .reference-frame.orbit-shell .review-change-log h3{font-size:14px;line-height:22px;font-weight:500;gap:8px;flex-wrap:wrap}
+body .reference-frame.orbit-shell .review-change-log h3 .arco-tag{margin:0;font-size:12px;height:20px;line-height:18px;padding:0 6px}
+body .reference-frame.orbit-shell .review-change-log p{margin:8px 0 0;font-size:14px;line-height:22px;color:var(--color-text-2)}
+@container review (max-width:640px){body .reference-frame.orbit-shell .review-change-log>li{grid-template-columns:1fr;row-gap:4px;padding-left:24px}body .reference-frame.orbit-shell .review-change-log>li>time{text-align:left}body .reference-frame.orbit-shell .review-change-log>li::before{left:4px}body .reference-frame.orbit-shell .review-change-log-content{padding:0}body .reference-frame.orbit-shell .review-change-log-dot{left:-24px;top:-19px}}
+
+/* Compact site-health readings without changing horizontal alignment. */
+body .reference-frame.orbit-shell .overview-check{padding:12px;min-height:0}
+body .reference-frame.orbit-shell .overview-check-grid{align-content:start;grid-auto-rows:auto}
+
+/* Traffic source rows keep their own inset when hovered or focused. */
+body .orbit-shell .overview-traffic-list>div[role="button"]{padding:9px 8px;margin:0;border-radius:6px;transition:background-color 120ms ease}
+body .orbit-shell .overview-traffic-list>div[role="button"]:hover,body .orbit-shell .overview-traffic-list>div.is-highlighted{background:var(--overview-wash)}
+body .orbit-shell .overview-traffic-list>div[role="button"]:focus-visible{outline:2px solid var(--overview-accent);outline-offset:2px}
+
+/* Figma 1526:14832 header brand placement */
+body .reference-frame.orbit-shell .frame-topbar .topbar-left{gap:12px}
+body .reference-frame.orbit-shell .frame-topbar .brand{gap:0}
+body .reference-frame.orbit-shell .frame-topbar .brand-symbol{width:28px;height:28px;flex:0 0 28px}
+body .reference-frame.orbit-shell .frame-topbar .brand-wordmark{display:none}
+
+/* Keep the 28px Webhub symbol at its native aspect and bounds. */
+body .reference-frame.orbit-shell .frame-topbar .brand-symbol img{top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:contain}
+
+/* Standards changelog timeline aligned to Figma node 1943:4598. */
+body .reference-frame.orbit-shell .review-change-log{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none;border:0;border-radius:0;background:transparent;overflow:visible}
+body .reference-frame.orbit-shell .review-change-log>li{position:relative;display:grid;grid-template-columns:16px 160px minmax(0,1fr);column-gap:16px;min-height:0;padding:0 0 24px;border:0}
+body .reference-frame.orbit-shell .review-change-log>li:last-child{padding-bottom:0}
+body .reference-frame.orbit-shell .review-change-log>li::before{display:none}
+body .reference-frame.orbit-shell .review-change-log-rail{position:relative;display:flex;justify-content:center;padding-top:8px}
+body .reference-frame.orbit-shell .review-change-log-line{position:absolute;top:14px;bottom:-24px;left:7.5px;width:1px;background:var(--color-border-2)}
+body .reference-frame.orbit-shell .review-change-log>li:last-child .review-change-log-line{display:none}
+body .reference-frame.orbit-shell .review-change-log-dot{position:relative;top:auto;left:auto;z-index:1;display:block;width:6px;height:6px;flex:0 0 6px;border:0;border-radius:50%;background:var(--color-text-4);box-shadow:none}
+body .reference-frame.orbit-shell .review-change-log>li.is-current .review-change-log-dot{background:rgb(var(--primary-6));box-shadow:0 0 0 3px var(--color-primary-light-1)}
+body .reference-frame.orbit-shell .review-change-log-meta{display:flex;flex-direction:column;gap:4px;min-width:0}
+body .reference-frame.orbit-shell .review-change-log-meta strong{font-size:14px;line-height:22px;font-weight:500;color:var(--color-text-1);font-variant-numeric:tabular-nums}
+body .reference-frame.orbit-shell .review-change-log-meta time{padding:0;font-size:12px;line-height:20px;color:var(--color-text-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+body .reference-frame.orbit-shell .review-change-log-content{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;padding:0;border:0}
+body .reference-frame.orbit-shell .review-change-log-heading{display:flex;align-items:center;gap:8px;min-height:22px}
+body .reference-frame.orbit-shell .review-change-log h3{margin:0;font-size:14px;line-height:22px;font-weight:500;color:var(--color-text-1)}
+body .reference-frame.orbit-shell .review-change-log-kind.arco-tag{height:20px;margin:0;padding:0 8px;border:0;border-radius:4px;font-size:12px;line-height:20px}
+body .reference-frame.orbit-shell .review-change-log-details{display:flex;flex-direction:column;gap:8px}
+body .reference-frame.orbit-shell .review-change-log-details p{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:14px;line-height:22px;color:var(--color-text-2)}
+body .reference-frame.orbit-shell .review-change-log-bullet{width:6px;height:6px;flex:0 0 6px;margin-top:8px;box-sizing:border-box;border:1px solid var(--color-text-3);border-radius:50%}
+body .reference-frame.orbit-shell .review-change-log-token.arco-tag{height:24px;margin:0 2px;padding:0 8px;border:0;border-radius:4px;background:var(--color-fill-2);color:var(--color-text-1);font-size:14px;line-height:22px;vertical-align:middle}
+@container review (max-width:640px){body .reference-frame.orbit-shell .review-change-log>li{grid-template-columns:16px minmax(0,1fr);column-gap:12px;row-gap:4px;padding-bottom:20px}body .reference-frame.orbit-shell .review-change-log-rail{grid-column:1;grid-row:1/3}body .reference-frame.orbit-shell .review-change-log-line{bottom:-20px}body .reference-frame.orbit-shell .review-change-log-meta{grid-column:2;flex-direction:row;align-items:baseline;gap:12px}body .reference-frame.orbit-shell .review-change-log-content{grid-column:2;gap:8px}}
+
+/* Changelog alignment and regular-weight inline tokens. */
+body .reference-frame.orbit-shell .review-change-log-heading{align-items:center}
+body .reference-frame.orbit-shell .review-change-log-kind.arco-tag{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;font-weight:400}
+body .reference-frame.orbit-shell .review-change-log-details p>span:nth-child(2){display:flex;flex-wrap:wrap;align-items:center;min-width:0}
+body .reference-frame.orbit-shell .review-change-log-token.arco-tag{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;vertical-align:middle;font-weight:400}
+
+/* Keep inline changelog tokens on the text baseline with visible breathing room. */
+body .reference-frame.orbit-shell .review-change-log-details p>span:nth-child(2){display:block;line-height:22px}
+body .reference-frame.orbit-shell .review-change-log-kind.arco-tag,body .reference-frame.orbit-shell .review-change-log-token.arco-tag{font-weight:400!important}
+body .reference-frame.orbit-shell .review-change-log-kind.arco-tag>span,body .reference-frame.orbit-shell .review-change-log-token.arco-tag>span{font-weight:400!important}
+body .reference-frame.orbit-shell .review-change-log-token.arco-tag{margin-right:4px;margin-left:4px;vertical-align:middle}
+
+/* Vertically center plain copy, chips and the bullet within each changelog detail row. */
+body .reference-frame.orbit-shell .review-change-log-details p{align-items:center}
+body .reference-frame.orbit-shell .review-change-log-bullet{align-self:center;margin-top:0}
+body .reference-frame.orbit-shell .review-change-log-details p>span:nth-child(2){display:flex;flex-wrap:wrap;align-items:center;gap:4px;line-height:24px}
+body .reference-frame.orbit-shell .review-change-log-details p>span:nth-child(2)>span:not(.arco-tag){white-space:pre-wrap;line-height:22px}
+
+/* Vertically center copy, chips and bullet in changelog detail rows. */
+body .reference-frame.orbit-shell .review-change-log-details p{align-items:center}
+body .reference-frame.orbit-shell .review-change-log-bullet{align-self:center;margin-top:0}
+body .reference-frame.orbit-shell .review-change-log-details p>span:nth-child(2){display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+body .reference-frame.orbit-shell .review-change-log-details p>span:nth-child(2)>span:not(.arco-tag){white-space:pre-wrap;line-height:22px}
+
+/* Dark card surfaces match explicit classes, including state variants.
+   Decorative video panels retain their complete light palette. */
+body[arco-theme="dark"] .reference-frame.orbit-shell{--orbit-card-wash:linear-gradient(125deg,rgba(99,122,255,.075),rgba(255,255,255,.025));--orbit-card-line:rgba(220,226,255,.10)}
+body[arco-theme="dark"] .reference-frame.orbit-shell :is(.quota-card,.products-quota,.team-member-card,.team-role-card,.auth-card,.orbit-object-card,.review-metric,.review-standard,.review-settings-card,.review-issue-card,.review-decision,.overview-check,.overview-traffic-chart,.overview-conversion-grid):not(.orbit-video-surface *){background:var(--orbit-card-wash);border-color:var(--orbit-card-line)}
+body[arco-theme="dark"] .reference-frame.orbit-shell :is(.quota-card,.products-quota,.team-member-card,.team-role-card,.auth-card,.orbit-object-card,.review-metric,.review-standard,.review-settings-card,.review-issue-card,.review-decision,.overview-check,.overview-traffic-chart,.overview-conversion-grid):not(.orbit-video-surface *).is-low{background:linear-gradient(125deg,rgba(255,153,51,.075),rgba(255,255,255,.025));border-color:rgba(255,153,51,.16)}
+body[arco-theme="dark"] .reference-frame.orbit-shell :is(.quota-card,.products-quota,.team-member-card,.team-role-card,.auth-card,.orbit-object-card,.review-metric,.review-standard,.review-settings-card,.review-issue-card,.review-decision,.overview-check,.overview-traffic-chart,.overview-conversion-grid):not(.orbit-video-surface *):is(.is-empty,.is-attention){background:linear-gradient(125deg,rgba(255,92,92,.075),rgba(255,255,255,.025));border-color:rgba(255,132,132,.14)}
+
+/* Only individual tiles receive a wash; the grid stays transparent. */
+body[arco-theme="dark"] .reference-frame.orbit-shell .overview-content-metrics{background:transparent}
+body[arco-theme="dark"] .reference-frame.orbit-shell .overview-content-metrics>div{background:var(--orbit-card-wash);border:1px solid var(--orbit-card-line);border-radius:12px}
+
+/* Nested information surfaces have no additional outline. */
+body[arco-theme="dark"] .reference-frame.orbit-shell .team-member-main{background:linear-gradient(120deg,rgba(99,122,255,.07),rgba(255,255,255,.025))}
+body[arco-theme="dark"] .reference-frame.orbit-shell .auth-card>header{background:linear-gradient(120deg,rgba(99,122,255,.075),rgba(255,255,255,.025));border:0}
+body[arco-theme="dark"] .reference-frame.orbit-shell .team-member-name .arco-tag-checked{background:rgba(108,129,255,.16);border:1px solid rgba(150,166,255,.22);color:#c5ceff}
+body[arco-theme="dark"] .reference-frame.orbit-shell .team-preset-tag.arco-tag{background:rgba(91,201,222,.16);border:1px solid rgba(91,201,222,.24);color:#a8e7f1}
+body[arco-theme="dark"] .reference-frame.orbit-shell .team-self-tag.arco-tag{background:rgb(var(--primary-6));border:0;color:#fff}
+
+/* Both image and inline SVG role icons use pure white. */
+body[arco-theme="dark"] .reference-frame.orbit-shell .team-role-icon,
+body[arco-theme="dark"] .reference-frame.orbit-shell .team-role-icon .source-icon,
+body[arco-theme="dark"] .reference-frame.orbit-shell .team-role-icon svg{color:#fff}
+body[arco-theme="dark"] .reference-frame.orbit-shell .team-role-icon img{filter:brightness(0) invert(1)}
+
+/* Arco portals sit outside the shell, so scope them through their host page. */
+body:has(.reference-frame.orbit-shell) .arco-modal-wrapper {
+  box-sizing: border-box;
+  padding: 16px;
+}
+body:has(.reference-frame.orbit-shell) .arco-modal {
+  box-sizing: border-box;
+  min-width: 0 !important;
+  max-width: calc(100vw - 32px) !important;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+}
+body:has(.reference-frame.orbit-shell) .arco-modal-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+/* A light video surface retains its own light-mode interaction palette. */
+body .reference-frame.orbit-shell .website-overview-page .overview-health-detail {
+  --overview-accent: #4152f6;
+  --overview-wash: rgba(65, 82, 246, 0.055);
+}
+body .reference-frame.orbit-shell .website-overview-page .overview-health-detail .arco-btn-text:where(:not(.arco-btn-status-success, .arco-btn-status-warning, .arco-btn-status-danger)) {
+  color: #4152f6 !important;
+}
+
+/* Only business tags are normalized; shell plan badges retain their compact size. */
+body .reference-frame.orbit-shell .frame-content .arco-tag {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--orbit-standard-tag-height) !important;
+  min-height: var(--orbit-standard-tag-height) !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border-width: 0 !important;
+  font-size: 12px !important;
+  line-height: 20px !important;
+  font-weight: 400 !important;
+  vertical-align: middle;
+}
+
+/* The price panel uses the same typography and header elevation as page tables. */
+body:has(.reference-frame.orbit-shell) .quota-price-floating thead {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.10);
+}
+body:has(.reference-frame.orbit-shell) .quota-price-floating th,
+body:has(.reference-frame.orbit-shell) .quota-price-floating td {
+  box-sizing: border-box;
+  padding: 9px 16px;
+  font-size: 14px;
+  line-height: 22px;
+}
+body:has(.reference-frame.orbit-shell) .quota-price-floating thead th {
+  height: 40px;
+  padding: 8px 16px 9px;
+  font-weight: 500;
+}
+
+/* Keep text-button targets usable without changing their action semantics. */
+body .reference-frame.orbit-shell .frame-content .arco-btn-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--orbit-standard-control-height) !important;
+  min-height: var(--orbit-standard-control-height) !important;
+  padding: 0 8px !important;
+  border-radius: 8px !important;
+  line-height: 22px;
+}
+body .reference-frame.orbit-shell .auth-page [role="group"][aria-label="授权记录类型"] button {
+  height: var(--orbit-standard-control-height) !important;
+  min-height: var(--orbit-standard-control-height) !important;
+  border-radius: 8px !important;
+  line-height: 22px;
+}
+
+/* Theme changes surface color, not the geometry of the same metric card. */
+body .reference-frame.orbit-shell .website-overview-page .overview-content-metrics > div {
+  border-radius: 16px !important;
+}
+
+@media (max-width: 400px) {
+  body .reference-frame.orbit-shell .wo-page .wo-metrics,
+  body .reference-frame.orbit-shell .wo-page .wo-metrics.is-five {
+    --wo-metric-columns: 1;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body .reference-frame.orbit-shell .wo-page .wo-metrics > * {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Section-level actions are text buttons, not filled secondary controls. */
+body .reference-frame.orbit-shell .wo-heading .arco-btn-text:where(:not(.arco-btn-status-success, .arco-btn-status-warning, .arco-btn-status-danger)) {
+  border: 0 !important;
+  background: transparent !important;
+  color: rgb(var(--primary-6)) !important;
+}
+body .reference-frame.orbit-shell .wo-heading .arco-btn-text:where(:not(.arco-btn-status-success, .arco-btn-status-warning, .arco-btn-status-danger)):hover {
+  background: var(--color-fill-2) !important;
+}
+body .reference-frame.orbit-shell .wo-heading .arco-btn-text:where(:not(.arco-btn-status-success, .arco-btn-status-warning, .arco-btn-status-danger)):active {
+  background: var(--color-fill-3) !important;
+}
+body .reference-frame.orbit-shell .wo-heading .arco-btn-text .arco-icon {
+  color: inherit;
+}
+
+/* Body-row header cells must not make their secondary descriptions bold. */
+body .reference-frame.orbit-shell .review-page tbody .figma-cell-text.is-secondary {
+  font-weight: 400 !important;
+}
+
+/* Shared shell brand and site-selector alignment. */
+body .reference-frame.orbit-shell .frame-topbar {
+  box-sizing: border-box;
+  padding: 8px var(--orbit-page-padding);
+  gap: 24px;
+}
+body .reference-frame.orbit-shell .frame-topbar .topbar-left {
+  min-width: 0;
+  gap: 16px;
+}
+body .reference-frame.orbit-shell .frame-topbar .brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+body .reference-frame.orbit-shell .frame-topbar .brand-symbol {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+}
+body .reference-frame.orbit-shell .frame-topbar .brand-symbol img {
+  position: static;
+  display: block;
+  filter: none;
+}
+body .reference-frame.orbit-shell .frame-topbar .brand-wordmark {
+  display: block !important;
+  flex: 0 0 auto;
+  width: 75.6px;
+  height: 19.6px;
+  overflow: visible;
+  color: var(--color-text-1);
+}
+body .reference-frame.orbit-shell .frame-topbar .topbar-left > .topbar-divider {
+  width: 1px;
+  height: 16px;
+  flex: 0 0 1px;
+  margin: 0;
+}
+body .reference-frame.orbit-shell .frame-topbar .product-control {
+  min-width: 0;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  gap: 8px;
+  border-radius: 8px;
+  color: var(--color-text-1);
+}
+body .reference-frame.orbit-shell .frame-topbar .product-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+}
+body .reference-frame.orbit-shell .frame-topbar .product-control > :is(.arco-tag, .small-icon) {
+  flex-shrink: 0;
+}
+body .reference-frame.orbit-shell .frame-topbar .topbar-right {
+  flex-shrink: 0;
+}
+@media (max-width: 760px) {
+  body .reference-frame.orbit-shell .frame-topbar {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+  body .reference-frame.orbit-shell .frame-topbar .topbar-left {
+    gap: 8px;
+  }
+  body .reference-frame.orbit-shell .frame-topbar .brand-wordmark {
+    display: none !important;
+  }
+}
+
+body .reference-frame.orbit-shell .frame-main :is(.arco-tag-green, .products-running, .running-tag) {
+  font-weight: 400 !important;
+}
+body .reference-frame.orbit-shell .frame-main :is(.arco-tag-arcoblue, .arco-tag-blue) {
+  color: var(--orbit-info-ink) !important;
+  background: var(--orbit-info-wash) !important;
+}
+body .reference-frame.orbit-shell .frame-main :is(.auth-status, .team-role-tag.is-admin, .arco-tag-purple) {
+  color: var(--orbit-brand-ink) !important;
+  background: var(--orbit-brand-wash) !important;
+}
+body .reference-frame.orbit-shell .frame-main :is(.team-role-tag.is-operator, .arco-tag-magenta, .arco-tag-pink) {
+  color: var(--orbit-pink-ink) !important;
+  background: var(--orbit-pink-wash) !important;
+}
+body .reference-frame.orbit-shell .frame-main :is(.team-role-tag.is-readonly, .arco-tag-gray, .products-switch .plan-tag) {
+  color: var(--orbit-neutral-ink) !important;
+  background: var(--orbit-neutral-wash) !important;
+}
+body .reference-frame.orbit-shell .frame-main :is(.arco-tag-cyan) {
+  color: var(--orbit-cyan-ink) !important;
+  background: var(--orbit-cyan-wash) !important;
+}
+body .reference-frame.orbit-shell .frame-main .team-self-tag {
+  color: #fff !important;
+  background: #4152f6 !important;
+}
+
+body .reference-frame.orbit-shell .frame-main .arco-btn-text:not(.arco-btn-disabled, .arco-btn-status-success, .arco-btn-status-warning, .arco-btn-status-danger) {
+  color: var(--orbit-action-ink) !important;
+}
+body .reference-frame.orbit-shell .frame-main .wo-path {
+  color: var(--orbit-action-ink);
+}
+body .reference-frame.orbit-shell .frame-main .arco-btn-primary:not(.arco-btn-disabled, .arco-btn-status-danger, .arco-btn-status-warning, .arco-btn-status-success) {
+  color: #fff !important;
+  background: #4152f6 !important;
+}
+body .reference-frame.orbit-shell .frame-main .arco-btn-primary:not(.arco-btn-disabled, .arco-btn-status-danger, .arco-btn-status-warning, .arco-btn-status-success):hover {
+  background: #3548d4 !important;
+}
+body .reference-frame.orbit-shell .frame-main .arco-btn-primary:not(.arco-btn-disabled, .arco-btn-status-danger, .arco-btn-status-warning, .arco-btn-status-success):active {
+  background: #293db9 !important;
+}
+body .reference-frame.orbit-shell .frame-main .arco-btn-text:focus-visible,
+body .reference-frame.orbit-shell .frame-main .wo-path:focus-visible {
+  outline: 2px solid var(--orbit-action-ink);
+  outline-offset: 2px;
+}
+
+/* Preserve primary invitations, but standardize the role-section helper action. */
+body .reference-frame.orbit-shell .team-section-header:has(#team-roles-title) > .arco-btn-text {
+  color: var(--orbit-action-ink) !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+body .reference-frame.orbit-shell .team-section-header:has(#team-roles-title) > .arco-btn-text:hover {
+  background: var(--color-fill-2) !important;
+}
+body .reference-frame.orbit-shell .team-member-card:focus-visible {
+  outline: 2px solid var(--orbit-action-ink);
+  outline-offset: 2px;
+}
+
+/* Small action hit areas remain >=32px high; reserve space for the AI launcher. */
+body .reference-frame.orbit-shell .wo-table .wo-actions {
+  gap: 6px;
+}
+body .reference-frame.orbit-shell .wo-table .wo-actions .arco-btn-text {
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+}
+body .reference-frame.orbit-shell .wo-table .arco-table-td {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+@media (min-width: 761px) {
+  body .reference-frame.orbit-shell .wo-table .arco-table-th:last-child,
+  body .reference-frame.orbit-shell .wo-table .arco-table-td:last-child:not([colspan]) {
+    /* Keep status cells visible; narrow tables scroll as one non-overlaying grid. */
+    position: static;
+    right: auto;
+    background: var(--orbit-action-cell) !important;
+    box-shadow: none;
+  }
+  body .reference-frame.orbit-shell .wo-table .arco-table-th:last-child {
+    z-index: 3;
+  }
+  body .reference-frame.orbit-shell .wo-table .arco-table-td:last-child:not([colspan]) {
+    z-index: 1;
+    padding-right: 48px !important;
+  }
+  body .reference-frame.orbit-shell .wo-table .arco-table-th:last-child .arco-table-th-item {
+    padding-right: 48px !important;
+  }
+  body .reference-frame.orbit-shell .wo-table .arco-table-tr:hover > .arco-table-td:last-child:not([colspan]) {
+    background: var(--orbit-action-cell-hover) !important;
+  }
+}
+
+/* Compact mobile summaries keep every field, without five full-height cards. */
+@media (max-width: 760px) {
+  body .reference-frame.orbit-shell .wo-page .wo-metrics,
+  body .reference-frame.orbit-shell .wo-page .wo-metrics.is-five {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  body .reference-frame.orbit-shell .wo-page .wo-metrics > * {
+    grid-column: auto !important;
+  }
+  body .reference-frame.orbit-shell .wo-page .wo-metrics.is-five > :last-child {
+    grid-column: 1 / -1 !important;
+  }
+  body .reference-frame.orbit-shell .wo-page .wo-metric {
+    min-width: 0;
+    padding: 12px;
+    gap: 4px;
+    border-radius: 12px;
+  }
+  body .reference-frame.orbit-shell .wo-page .wo-metric > span {
+    font-size: 12px;
+    line-height: 20px;
+  }
+  body .reference-frame.orbit-shell .wo-page .wo-value strong {
+    font-size: 20px;
+    line-height: 28px;
+  }
+  body .reference-frame.orbit-shell .wo-page .wo-metric-note {
+    font-size: 12px;
+    line-height: 18px;
+  }
+  body .reference-frame.orbit-shell .wo-page .wo-value {
+    flex-wrap: wrap;
+    gap: 2px 6px;
+  }
+  body .reference-frame.orbit-shell .quota-page .quota-cards,
+  body .reference-frame.orbit-shell .quota-page .quota-cards--infra {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+  body .reference-frame.orbit-shell .quota-page .quota-card {
+    min-width: 0;
+    padding: 12px;
+    border-radius: 12px;
+  }
+  body .reference-frame.orbit-shell .quota-page .quota-card > header {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+  }
+  body .reference-frame.orbit-shell .quota-page .quota-card > header h3 {
+    min-width: 0;
+    font-size: 12px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+  }
+  body .reference-frame.orbit-shell .quota-page .quota-card > header .arco-btn-text {
+    margin-left: auto;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+  }
+  body .reference-frame.orbit-shell .quota-page .quota-stat-row,
+  body .reference-frame.orbit-shell .quota-page .quota-card-number {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+  body .reference-frame.orbit-shell .quota-page .quota-card-number strong {
+    font-size: 20px;
+    line-height: 28px;
+  }
+  body .reference-frame.orbit-shell .quota-page .quota-card-number > span {
+    overflow-wrap: anywhere;
+  }
+  body .reference-frame.orbit-shell .quota-page .quota-remaining {
+    max-width: 100%;
+    white-space: normal;
+    font-size: 12px;
+    line-height: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  body .reference-frame.orbit-shell .quota-page .quota-cards,
+  body .reference-frame.orbit-shell .quota-page .quota-cards--infra {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="11.4288" viewBox="0 0 16 11.4288" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="JP">
+<rect id="Mask" x="0.25" y="0.250209" width="15.5" height="10.9286" rx="1.46429" fill="white" stroke="#F5F5F5" stroke-width="0.5"/>
+<mask id="mask0_0_676" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="16" height="12">
+<rect id="Mask_2" x="0.25" y="0.250209" width="15.5" height="10.9286" rx="1.46429" fill="white" stroke="white" stroke-width="0.5"/>
+</mask>
+<g mask="url(#mask0_0_676)">
+<circle id="Oval 9" cx="8" cy="5.71449" r="3.42857" fill="url(#paint0_linear_0_676)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_676" x1="4.57143" y1="2.28592" x2="4.57143" y2="9.14307" gradientUnits="userSpaceOnUse">
+<stop stop-color="#D81441"/>
+<stop offset="1" stop-color="#BB0831"/>
+</linearGradient>
+</defs>
+</svg>

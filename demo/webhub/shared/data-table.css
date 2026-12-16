@@ -1,0 +1,20 @@
+/* Primary data tables share one frame and density; columns and row content stay page-owned. */
+body .reference-frame.orbit-shell .frame-main .orbit-data-table:not(.arco-table){min-width:0;overflow-x:auto;overflow-y:hidden;border:1px solid var(--orbit-color-table-border);border-radius:var(--orbit-radius-card);background:var(--orbit-color-table-background)}
+body .reference-frame.orbit-shell .frame-main .orbit-data-table.arco-table .arco-table-container{border:1px solid var(--orbit-color-table-border);border-radius:var(--orbit-radius-card);overflow:hidden;background:var(--orbit-color-table-background)}
+body .reference-frame.orbit-shell .frame-main .orbit-data-table:not(.arco-table) .arco-table-container{border:0;border-radius:0}
+body .reference-frame.orbit-shell .frame-main .orbit-data-table table{border:0;border-spacing:0;box-shadow:none}
+body .reference-frame.orbit-shell .frame-main .orbit-data-table thead{position:relative;z-index:1;box-shadow:var(--orbit-shadow-table-header)}
+body .reference-frame.orbit-shell .frame-main .orbit-data-table :is(th,td){box-sizing:border-box;border-top:0;border-right:0;border-left:1px solid var(--orbit-color-table-border);border-bottom:1px solid var(--orbit-color-table-border);font-size:var(--orbit-font-body);line-height:var(--orbit-line-body);vertical-align:middle}
+body .reference-frame.orbit-shell .frame-main .orbit-data-table tr>:first-child{border-left:0}
+body .reference-frame.orbit-shell .frame-main .orbit-data-table thead th{height:var(--orbit-table-header-height);padding:8px var(--orbit-table-cell-padding-x) 9px;background:var(--orbit-color-table-header);color:var(--wh-color-text-secondary);font-weight:500;box-shadow:none}
+body .reference-frame.orbit-shell .frame-main .orbit-data-table .arco-table-th{padding:0}
+body .reference-frame.orbit-shell .frame-main .orbit-data-table .arco-table-th-item{padding:8px var(--orbit-table-cell-padding-x) 9px;font-size:inherit;line-height:inherit}
+body .reference-frame.orbit-shell .frame-main .orbit-data-table .arco-table-th-item:has(>.arco-table-cell-with-sorter){padding:0}
+body .reference-frame.orbit-shell .frame-main .orbit-data-table .arco-table-cell-with-sorter{padding:8px var(--orbit-table-cell-padding-x) 9px;gap:4px}
+body .reference-frame.orbit-shell .frame-main .orbit-data-table :is(tbody th,tbody td){height:var(--orbit-table-row-min-height);padding:var(--orbit-table-cell-padding-y) var(--orbit-table-cell-padding-x);font-weight:400;color:var(--wh-color-text-primary);background:var(--orbit-color-table-background)}
+body .reference-frame.orbit-shell .frame-main .orbit-data-table table>tbody:last-of-type>tr:last-child>:is(th,td){border-bottom:0}
+body .reference-frame.orbit-shell .frame-main .orbit-data-table tbody tr:hover>:is(th,td){background:var(--orbit-color-table-hover)}
+body .reference-frame.orbit-shell .frame-main .orbit-data-table .arco-table-expanded-row>.arco-table-td{padding:16px;background:var(--wh-color-bg-subtle)}
+body .reference-frame.orbit-shell .frame-main .orbit-data-table .arco-table-expand-icon-cell{width:40px;text-align:center}
+body .reference-frame.orbit-shell .frame-main .orbit-data-table .arco-table-expand-icon-cell>button{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:0;border-radius:4px;background:transparent;color:var(--wh-color-text-secondary);cursor:pointer}
+body .reference-frame.orbit-shell .frame-main .orbit-data-table .arco-table-expand-icon-cell>button:focus-visible{outline:2px solid var(--orbit-color-interaction-focus);outline-offset:2px}

@@ -1,0 +1,12 @@
+/* DS-20: shared behavior affordances, using existing theme and density tokens. */
+.orbit-empty-state { min-width: 0; padding: 16px 0; }
+.orbit-empty-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.wo-filter-group { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; flex-wrap: wrap; }
+.wo-filter-label { color: var(--color-text-2); font-size: 14px; line-height: 22px; white-space: nowrap; }
+.wo-action-danger { color: var(--wh-color-semantic-danger-foreground) !important; }
+.wa-unread { display: flex; justify-content: center; margin-bottom: 8px; }
+.project-preview-context { color: var(--color-text-3); font-size: 12px; font-weight: 400; line-height: 20px; }
+@media (max-width: 760px) {
+ .page-header-title-line:has(.project-preview-context) { flex-wrap: wrap; row-gap: 4px; }
+ .project-preview-context { flex-basis: 100%; }
+}

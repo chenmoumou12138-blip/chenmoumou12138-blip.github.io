@@ -1,0 +1,50 @@
+/* Light glass for summary and comparison cards. */
+body[arco-theme="light"] .orbit-shell :where(.orbit-glass-card, .orbit-glass-panel, .wbd-map-node) {
+  --orbit-glass-tint: color-mix(in srgb, var(--orbit-color-brand-primary) 2.5%, var(--wh-color-bg-subtle));
+  --orbit-glass-fill: linear-gradient(150deg,
+    color-mix(in srgb, var(--orbit-glass-tone, var(--orbit-glass-tint)) 92%, transparent),
+    color-mix(in srgb, var(--wh-color-bg-surface) 94%, transparent) 78%,
+    var(--wh-color-bg-surface));
+  --orbit-glass-shadow-engaged: 0 5px 18px -8px rgb(39 52 78 / 18%);
+}
+
+body[arco-theme="light"] .orbit-shell :is(.orbit-glass-card, .orbit-glass-panel) {
+  border-color: #fff;
+  box-shadow: none;
+}
+
+body[arco-theme="light"] .orbit-shell :is(.orbit-glass-card, .orbit-glass-panel:where(:not(.orbit-glass-panel--media))) {
+  background: var(--orbit-glass-fill) border-box;
+}
+
+@supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+  body[arco-theme="light"] .orbit-shell :is(.orbit-glass-card, .orbit-glass-panel:where(:not(.orbit-glass-panel--media))) {
+    -webkit-backdrop-filter: blur(8px) saturate(106%);
+    backdrop-filter: blur(8px) saturate(106%);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body[arco-theme="light"] .orbit-shell .orbit-glass-card {
+    transition: box-shadow 160ms ease;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body[arco-theme="light"] .orbit-shell .orbit-glass-card:hover {
+    box-shadow: var(--orbit-glass-shadow-engaged);
+  }
+}
+
+body[arco-theme="light"] .orbit-shell .orbit-glass-card:is(:focus-visible, :has(:focus-visible)) {
+  box-shadow: var(--orbit-glass-shadow-engaged);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  body[arco-theme="light"] .orbit-shell :is(.orbit-glass-card, .orbit-glass-panel:where(:not(.orbit-glass-panel--media))) {
+    border-color: var(--orbit-color-border-subtle);
+    background: var(--wh-color-bg-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

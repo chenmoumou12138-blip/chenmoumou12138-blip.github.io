@@ -1,0 +1,1 @@
+.orbit-media-poster,.orbit-media-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:inherit;pointer-events:none;z-index:-2}.orbit-media-video{opacity:0;transition:opacity 240ms ease}.orbit-media-video.is-ready{opacity:1}@media(prefers-reduced-motion:reduce){.orbit-media-video{transition:none}}

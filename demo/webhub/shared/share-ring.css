@@ -1,0 +1,87 @@
+.wp-share-ring {
+  position: relative;
+  inline-size: min(100%, var(--wp-share-ring-size, 144px));
+  aspect-ratio: 1;
+  flex: none;
+  justify-self: center;
+}
+
+.wp-share-ring svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.wp-share-slice { stroke-width: 12; }
+.wp-share-slice[data-selected="true"] { stroke-width: 16; }
+
+.wp-share-ring-center {
+  position: absolute;
+  inset: 18%;
+  display: grid;
+  place-content: center;
+  gap: 2px;
+  text-align: center;
+  pointer-events: none;
+  color: var(--wh-color-text-secondary);
+  font-size: var(--orbit-font-caption);
+  line-height: var(--orbit-line-caption);
+}
+
+.wp-share-ring-center > strong {
+  color: var(--wh-color-text-primary);
+  font-size: var(--orbit-font-kpi);
+  line-height: var(--orbit-line-kpi);
+  font-weight: var(--orbit-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.wp-share-option {
+  min-inline-size: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wh-color-text-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--orbit-transition-duration) ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wp-share-option:hover { background: var(--wh-color-bg-subtle); }
+}
+
+.wp-share-option[aria-pressed="true"] {
+  background: var(--orbit-color-interaction-selected);
+}
+
+.wp-share-marker {
+  display: block;
+  inline-size: 8px;
+  block-size: 8px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.wp-share-option[aria-pressed="true"] .wp-share-marker {
+  outline: 1px solid var(--orbit-color-interaction-focus);
+  outline-offset: 2px;
+}
+
+.wp-share-option:focus-visible {
+  outline: 2px solid var(--orbit-color-interaction-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wp-share-slice {
+    animation: wp-share-reveal 640ms cubic-bezier(.33, 1, .68, 1);
+    transition: stroke-width var(--orbit-transition-duration) ease-out;
+  }
+}
+
+@keyframes wp-share-reveal {
+  from { stroke-dasharray: 0 100; }
+}

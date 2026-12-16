@@ -1,0 +1,3 @@
+/* Preserve the original atmosphere; only continue its animation phase across navigation. */
+.reference-frame.orbit-shell::before{animation-delay:var(--orbit-shape-a-delay,-3s),var(--orbit-diffusion-a-delay,-2s)}
+.reference-frame.orbit-shell::after{animation-delay:var(--orbit-shape-b-delay,-8s),var(--orbit-diffusion-b-delay,-7s)}

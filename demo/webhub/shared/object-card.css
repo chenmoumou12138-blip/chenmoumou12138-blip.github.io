@@ -1,0 +1,7 @@
+/* One surface for independent business objects; page files own their content layout. */
+.orbit-shell .orbit-object-card{display:flex;flex-direction:column;min-width:0;gap:0;padding:0;border:1px solid var(--orbit-color-border-subtle);border-radius:var(--orbit-radius-card);background:var(--wh-color-bg-surface);overflow:hidden;box-shadow:none}
+.orbit-shell .orbit-object-card>.orbit-object-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:var(--orbit-card-padding);border-radius:0;background:var(--wh-color-bg-subtle);border-bottom:1px solid var(--orbit-color-border-subtle)}
+.orbit-object-card-heading>div{min-width:0;flex:1}.orbit-object-card-heading>.arco-tag{flex:none;margin:0}
+.orbit-shell .orbit-object-card>.orbit-object-card-body{display:flex;flex-direction:column;gap:16px;padding:var(--orbit-card-padding)}
+.orbit-shell .orbit-object-card>.orbit-object-card-footer{display:flex;justify-content:flex-end;margin-top:auto;padding:0 var(--orbit-card-padding) var(--orbit-card-padding)}
+.orbit-shell .wp-setting-card.orbit-object-card>.wp-setting-card-intro{display:block}

@@ -1,0 +1,221 @@
+/* Generated compatibility aliases for contract 1.1.0, never a second palette.
+ * primary-6/7/8 map brand marker states, not filled-button colors.
+ */
+body[arco-theme], body[arco-theme] .reference-frame.orbit-shell, body[arco-theme] [data-orbit-color-scheme="light"] {
+  --sys-action-ink: var(--orbit-color-action-link) !important;
+  --orbit-action-ink: var(--orbit-color-action-link) !important;
+  --sys-placeholder-ink: var(--orbit-color-text-placeholder) !important;
+  --sys-selected-wash: var(--orbit-color-interaction-segment-selected) !important;
+  --orbit-filter-selected: var(--orbit-color-interaction-segment-selected) !important;
+  --sys-focus-wash: var(--orbit-color-interaction-focus-wash) !important;
+  --sys-popup-shadow: var(--orbit-shadow-overlay) !important;
+  --orbit-brand-ink: var(--orbit-color-category-brand-foreground) !important;
+  --orbit-brand-wash: var(--orbit-color-category-brand-subtle) !important;
+  --aux-neutral-ink: var(--wh-color-semantic-normal) !important;
+  --aux-neutral-wash: var(--wh-color-semantic-normal-subtle) !important;
+  --orbit-neutral-ink: var(--wh-color-semantic-normal) !important;
+  --orbit-neutral-wash: var(--wh-color-semantic-normal-subtle) !important;
+  --aux-purple-ink: var(--orbit-color-category-purple-foreground) !important;
+  --aux-purple-wash: var(--orbit-color-category-purple-subtle) !important;
+  --orbit-cyan-ink: var(--orbit-color-category-cyan-foreground) !important;
+  --aux-cyan-ink: var(--orbit-color-category-cyan-foreground) !important;
+  --orbit-cyan-wash: var(--orbit-color-category-cyan-subtle) !important;
+  --aux-cyan-wash: var(--orbit-color-category-cyan-subtle) !important;
+  --orbit-pink-ink: var(--orbit-color-category-magenta-foreground) !important;
+  --aux-pink-ink: var(--orbit-color-category-magenta-foreground) !important;
+  --orbit-pink-wash: var(--orbit-color-category-magenta-subtle) !important;
+  --aux-pink-wash: var(--orbit-color-category-magenta-subtle) !important;
+  --aux-success-ink: var(--wh-color-semantic-success-foreground) !important;
+  --aux-success-wash: var(--wh-color-semantic-success-subtle) !important;
+  --orbit-success-ink: var(--wh-color-semantic-success-foreground) !important;
+  --orbit-success-wash: var(--wh-color-semantic-success-subtle) !important;
+  --aux-warning-ink: var(--wh-color-semantic-warning-foreground) !important;
+  --aux-warning-wash: var(--wh-color-semantic-warning-subtle) !important;
+  --orbit-warning-ink: var(--wh-color-semantic-warning-foreground) !important;
+  --orbit-warning-wash: var(--wh-color-semantic-warning-subtle) !important;
+  --aux-danger-ink: var(--wh-color-semantic-danger-foreground) !important;
+  --aux-danger-wash: var(--wh-color-semantic-danger-subtle) !important;
+  --orbit-danger-ink: var(--wh-color-semantic-danger-foreground) !important;
+  --orbit-danger-wash: var(--wh-color-semantic-danger-subtle) !important;
+  --aux-info-ink: var(--wh-color-semantic-info-foreground) !important;
+  --aux-info-wash: var(--wh-color-semantic-info-subtle) !important;
+  --orbit-info-ink: var(--wh-color-semantic-info-foreground) !important;
+  --orbit-info-wash: var(--wh-color-semantic-info-subtle) !important;
+  --aux-success-rgb: var(--success-6) !important;
+  --aux-warning-rgb: var(--warning-6) !important;
+  --aux-danger-rgb: var(--danger-6) !important;
+  --aux-info-rgb: var(--arcoblue-6) !important;
+  --aux-purple-rgb: var(--purple-6) !important;
+  --aux-cyan-rgb: var(--cyan-6) !important;
+  --aux-pink-rgb: var(--magenta-6) !important;
+  --aux-neutral-rgb: var(--gray-6) !important;
+  --color-info-light-1: var(--wh-color-semantic-info-subtle) !important;
+  --color-info-light-2: var(--wh-color-semantic-info-subtle) !important;
+}
+/* DS-25: each status uses one project color across Arco interaction states. */
+body[arco-theme="light"], body[arco-theme] [data-orbit-color-scheme="light"] {
+  --success-6: 0, 132, 59;
+  --success-5: var(--success-6);
+  --success-7: var(--success-6);
+  --warning-6: 180, 87, 0;
+  --warning-5: var(--warning-6);
+  --warning-7: var(--warning-6);
+  --danger-6: 214, 49, 55;
+  --danger-5: var(--danger-6);
+  --danger-7: var(--danger-6);
+  --color-success-light-1: var(--wh-color-semantic-success-subtle);
+  --color-success-light-2: var(--wh-color-semantic-success-subtle);
+  --color-warning-light-1: var(--wh-color-semantic-warning-subtle);
+  --color-warning-light-2: var(--wh-color-semantic-warning-subtle);
+  --color-danger-light-1: var(--wh-color-semantic-danger-subtle);
+  --color-danger-light-2: var(--wh-color-semantic-danger-subtle);
+}
+
+/* Pin light Tag fills so light islands also work inside the dark theme. */
+:is(body[arco-theme="light"], body[arco-theme] [data-orbit-color-scheme="light"]) .arco-tag-green {
+  --green-6: var(--success-6);
+  --status-tag-background: #E8FFEA;
+}
+:is(body[arco-theme="light"], body[arco-theme] [data-orbit-color-scheme="light"]) .arco-tag-orange {
+  --orange-6: var(--warning-6);
+  --status-tag-background: #FFF7E8;
+}
+:is(body[arco-theme="light"], body[arco-theme] [data-orbit-color-scheme="light"]) .arco-tag-red {
+  --red-6: var(--danger-6);
+  --status-tag-background: #FFF6F6;
+}
+:is(body[arco-theme="light"], body[arco-theme] [data-orbit-color-scheme="light"])
+  :is(.arco-tag-checked, .arco-tag-checkable.arco-tag-checked:hover):is(.arco-tag-green, .arco-tag-orange, .arco-tag-red) {
+  background-color: var(--status-tag-background);
+}
+
+body[arco-theme], body[arco-theme] [data-orbit-color-scheme="light"] {
+  --gray-1: 247,248,250;
+  --gray-2: 242,243,245;
+  --gray-3: 229,230,235;
+  --gray-4: 201,205,212;
+  --gray-5: 169,174,184;
+  --gray-6: 134,144,156;
+  --gray-7: 107,119,133;
+  --gray-8: 78,89,105;
+  --gray-9: 39,46,59;
+  --gray-10: 29,33,41;
+  --arcoblue-1: 232,243,255;
+  --arcoblue-2: 190,218,255;
+  --arcoblue-3: 148,191,255;
+  --arcoblue-4: 106,161,255;
+  --arcoblue-5: 64,128,255;
+  --arcoblue-6: 22,93,255;
+  --arcoblue-7: 14,66,210;
+  --arcoblue-8: 7,44,166;
+  --arcoblue-9: 3,26,121;
+  --arcoblue-10: 0,13,77;
+  --purple-1: 245,232,255;
+  --purple-2: 221,190,246;
+  --purple-3: 195,150,237;
+  --purple-4: 168,113,227;
+  --purple-5: 141,78,218;
+  --purple-6: 114,46,209;
+  --purple-7: 85,29,176;
+  --purple-8: 60,16,143;
+  --purple-9: 39,6,110;
+  --purple-10: 22,0,77;
+  --cyan-1: 232,255,251;
+  --cyan-2: 183,244,236;
+  --cyan-3: 137,233,224;
+  --cyan-4: 94,223,214;
+  --cyan-5: 55,212,207;
+  --cyan-6: 20,201,201;
+  --cyan-7: 13,165,170;
+  --cyan-8: 7,130,139;
+  --cyan-9: 3,97,108;
+  --cyan-10: 0,66,77;
+  --magenta-1: 255,232,241;
+  --magenta-2: 253,194,219;
+  --magenta-3: 251,157,199;
+  --magenta-4: 249,121,183;
+  --magenta-5: 247,84,168;
+  --magenta-6: 245,49,157;
+  --magenta-7: 203,30,131;
+  --magenta-8: 161,16,105;
+  --magenta-9: 119,6,79;
+  --magenta-10: 77,0,52;
+  --link-1: 232,243,255;
+  --link-2: 190,218,255;
+  --link-3: 148,191,255;
+  --link-4: 106,161,255;
+  --link-5: 64,128,255;
+  --link-6: 22,93,255;
+  --link-7: 14,66,210;
+  --link-8: 7,44,166;
+  --link-9: 3,26,121;
+  --link-10: 0,13,77;
+  --primary-6: 65,82,246;
+  --primary-7: 43,58,207;
+  --primary-8: 26,38,168;
+}
+body[arco-theme="dark"] {
+  --gray-1: 23,23,26;
+  --gray-2: 46,46,48;
+  --gray-3: 72,72,73;
+  --gray-4: 95,95,96;
+  --gray-5: 120,120,122;
+  --gray-6: 146,146,147;
+  --gray-7: 171,171,172;
+  --gray-8: 197,197,197;
+  --gray-9: 223,223,223;
+  --gray-10: 246,246,246;
+  --arcoblue-1: 0,13,77;
+  --arcoblue-2: 4,27,121;
+  --arcoblue-3: 14,50,166;
+  --arcoblue-4: 29,77,210;
+  --arcoblue-5: 48,111,255;
+  --arcoblue-6: 60,126,255;
+  --arcoblue-7: 104,159,255;
+  --arcoblue-8: 147,190,255;
+  --arcoblue-9: 190,218,255;
+  --arcoblue-10: 234,244,255;
+  --purple-1: 22,0,77;
+  --purple-2: 39,6,110;
+  --purple-3: 62,19,143;
+  --purple-4: 90,37,176;
+  --purple-5: 123,61,209;
+  --purple-6: 142,81,218;
+  --purple-7: 169,116,227;
+  --purple-8: 197,154,237;
+  --purple-9: 223,194,246;
+  --purple-10: 247,237,255;
+  --cyan-1: 0,66,77;
+  --cyan-2: 6,97,108;
+  --cyan-3: 17,131,139;
+  --cyan-4: 31,166,170;
+  --cyan-5: 48,201,201;
+  --cyan-6: 63,212,207;
+  --cyan-7: 102,223,215;
+  --cyan-8: 144,233,225;
+  --cyan-9: 190,244,237;
+  --cyan-10: 240,255,252;
+  --magenta-1: 77,0,52;
+  --magenta-2: 119,8,80;
+  --magenta-3: 161,23,108;
+  --magenta-4: 203,43,136;
+  --magenta-5: 245,69,166;
+  --magenta-6: 247,86,169;
+  --magenta-7: 249,122,184;
+  --magenta-8: 251,158,200;
+  --magenta-9: 253,195,219;
+  --magenta-10: 255,232,241;
+  --link-1: 0,13,77;
+  --link-2: 4,27,121;
+  --link-3: 14,50,166;
+  --link-4: 29,77,210;
+  --link-5: 48,111,255;
+  --link-6: 60,126,255;
+  --link-7: 104,159,255;
+  --link-8: 147,190,255;
+  --link-9: 190,218,255;
+  --link-10: 234,244,255;
+  --primary-6: 102,117,255;
+  --primary-7: 125,139,255;
+  --primary-8: 168,179,255;
+}

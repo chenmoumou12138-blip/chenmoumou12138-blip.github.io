@@ -1,0 +1,45 @@
+/* Shared decorative-video treatment. Always light, regardless of page theme. */
+.orbit-video-surface {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #edf2fb;
+  color-scheme: light;
+  color: #1d2129;
+  --color-text-1: #1d2129;
+  --color-text-2: #4e5969;
+  --color-text-3: #86909c;
+  --color-bg-2: #ffffff;
+  --primary-6: 65, 82, 246;
+}
+.orbit-video-surface__media,
+.orbit-video-surface__poster,
+.orbit-video-surface::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.orbit-video-surface__media,
+.orbit-video-surface__poster {
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+}
+.orbit-video-surface::before {
+  content: "";
+  background: rgba(255, 255, 255, 0.45);
+  z-index: -1;
+}
+.orbit-video-surface__content { position: relative; }
+.orbit-video-surface .arco-btn-text { color: #4152f6; }
+.orbit-video-surface .arco-btn-text:hover {
+  color: #3142db;
+  background: rgba(65, 82, 246, 0.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-video-surface__media { display: none; }
+}

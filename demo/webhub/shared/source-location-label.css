@@ -1,0 +1,36 @@
+.analytics-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.analytics-label-mark {
+  display: grid;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  color: var(--wh-color-text-tertiary);
+  font-size: 15px;
+}
+
+.analytics-label-mark img { display: block; }
+.analytics-logo { width: 16px; height: 16px; object-fit: contain; }
+.analytics-flag {
+  width: 20px;
+  height: 15px;
+  object-fit: contain;
+  border-radius: 2px;
+  outline: 1px solid var(--orbit-color-border-subtle);
+  outline-offset: -1px;
+}
+
+.analytics-label-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

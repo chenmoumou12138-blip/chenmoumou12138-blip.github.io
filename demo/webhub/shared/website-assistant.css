@@ -1,0 +1,268 @@
+/* Shared basic tier from Figma 1158:18405. */
+body .arco-tag.plan-tag,body .arco-tag.quota-basic-plan{background:linear-gradient(161.973deg,#e5e6eb 0%,#f2f3f5 50%,#c9cdd4 100%)!important;color:#6b7785!important;border:0!important;border-radius:4px;padding:0 4px;height:20px;line-height:20px;font-size:12px;font-weight:500}
+
+
+/* Blur the page behind the floating assistant to keep its text readable. */
+body .reference-frame.orbit-shell .wa-panel.is-floating {
+ -webkit-backdrop-filter:blur(18px) saturate(120%);
+ backdrop-filter:blur(18px) saturate(120%);
+}
+@media (prefers-reduced-transparency: reduce) {
+ body .reference-frame.orbit-shell .wa-panel.is-floating {
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+ }
+}
+body .reference-frame.orbit-shell .topbar-ai-control[aria-expanded="true"] {
+ background:var(--color-fill-2) !important;
+}
+
+.wa-panel {
+  --wa-inline: var(--page-padding-inline, 20px);
+  --wa-reading-width: 512px;
+  --wa-accent: var(--orbit-color-action-link);
+  --wa-hairline: color-mix(in srgb, var(--orbit-color-border-subtle) 68%, transparent);
+}
+.wa-panel .wa-panel-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 10px var(--wa-inline);
+  min-height: 64px;
+  gap: 12px;
+  border-bottom: 1px solid var(--wa-hairline);
+}
+.wa-panel-title {
+  font-size: var(--orbit-font-section);
+  line-height: var(--orbit-line-section);
+  font-weight: var(--orbit-font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.wa-shell {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  font-size: var(--orbit-font-body);
+  line-height: var(--orbit-line-body);
+}
+.wa-shell p { margin: 0; }
+.wa-conversation {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 20px var(--wa-inline) 12px;
+}
+.wa-reading, .wa-composer-inner { max-width: var(--wa-reading-width); margin-inline: auto; }
+.wa-welcome {
+  display: grid;
+  gap: var(--orbit-section-gap);
+  padding-bottom: var(--orbit-card-padding);
+}
+.wa-welcome-copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--orbit-heading-content-gap);
+}
+.wa-welcome h2 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: var(--orbit-font-weight-medium);
+}
+.wa-welcome-copy p { color: var(--wh-color-text-secondary); }
+.wa-welcome h2 span, .wa-recommendations h3 { color: var(--wa-accent); }
+@media (forced-colors: none) {
+  .wa-welcome h2 span {
+    background: var(--wh-gradient-ai-background);
+    background-clip: text;
+    color: transparent;
+  }
+}
+.wa-recommendations {
+  display: grid;
+  gap: var(--orbit-micro-gap);
+  padding: var(--orbit-card-padding);
+  border-radius: var(--orbit-radius-card-header);
+  background: var(--wh-color-bg-surface);
+  box-shadow: 0 8px 16px color-mix(in srgb, var(--wa-accent) 9%, transparent);
+}
+.wa-recommendations h3 {
+  margin: 0 0 var(--orbit-micro-gap);
+  font: inherit;
+  font-weight: var(--orbit-font-weight-medium);
+}
+.wa-recommendations > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--orbit-inline-gap);
+  min-width: 0;
+  min-height: var(--orbit-hit-size-desktop);
+  margin-inline: -6px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: var(--orbit-radius-control);
+  background: transparent;
+  color: var(--color-text-1);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.wa-recommendations > button .arco-icon {
+  flex: none;
+  font-size: var(--orbit-icon-size-small);
+  color: var(--wh-color-text-secondary);
+}
+@media (max-height: 760px) {
+  .wa-welcome { gap: 24px; padding-bottom: 8px; }
+  .wa-welcome-copy { gap: var(--orbit-control-gap); }
+  .wa-recommendations { gap: 2px; }
+  .wa-recommendations h3 { margin-bottom: 0; }
+}
+.wa-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.wa-choices > button {
+  min-height: var(--orbit-control-height-medium);
+  max-width: 100%;
+  padding: 5px 10px;
+  border: 1px solid var(--wa-hairline);
+  border-radius: var(--orbit-radius-control);
+  background: var(--wh-color-bg-surface);
+  color: var(--color-text-1);
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.wa-recommendations > button:hover, .wa-choices > button:hover {
+  border-color: transparent;
+  color: var(--orbit-color-action-link-hover);
+  background: var(--orbit-color-interaction-hover);
+}
+.wa-shell button:focus-visible {
+  outline: var(--orbit-focus-width) solid var(--orbit-color-interaction-focus);
+  outline-offset: -2px;
+}
+
+.wa-thread { display: grid; gap: 22px; }
+.wa-message { position: relative; min-width: 0; }
+.wa-message-content { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.wa-message-content > p { white-space: pre-wrap; }
+.wa-message--user { display: flex; justify-content: flex-end; }
+.wa-message--user .wa-message-content {
+  max-width: 88%;
+  padding: 8px 12px;
+  background: var(--orbit-color-interaction-selected);
+  border-radius: 14px 14px 4px 14px;
+}
+.wa-shell .wa-reply-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--wh-color-text-secondary);
+  font-size: var(--orbit-font-caption);
+  line-height: var(--orbit-line-caption);
+  font-variant-numeric: tabular-nums;
+}
+.wa-message--assistant .wa-reply-status {
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--wa-hairline);
+}
+.wa-shell .wa-reply-status--pending { gap: 7px; color: var(--wa-accent); }
+.wa-reply-status--pending > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.wa-choices { margin-top: 12px; }
+.wa-reply-details {
+  display: grid;
+  margin: 10px 0 0;
+  padding: 2px 12px;
+  border-radius: var(--orbit-radius-control);
+  background: var(--wh-color-bg-subtle);
+}
+.wa-reply-details > div {
+  display: grid;
+  grid-template-columns: 5.4em minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--orbit-inline-gap);
+  padding-block: 7px;
+}
+.wa-reply-details > div + div { border-top: 1px solid var(--wa-hairline); }
+.wa-reply-details dt, .wa-message-content > .wa-note { color: var(--wh-color-text-secondary); font-size: var(--orbit-font-caption); }
+.wa-reply-details dd { margin: 0; }
+.wa-message-content > .wa-note { margin-top: 6px; }
+
+.wa-composer { flex: none; isolation: isolate; padding: 10px var(--wa-inline) 24px; }
+.wa-composer-inner { display: grid; gap: 8px; }
+.wa-input-box {
+  position: relative;
+  padding: 10px 12px;
+  border: 1px solid var(--orbit-color-border-subtle);
+  border-radius: var(--orbit-radius-card);
+  background: var(--wh-color-bg-surface);
+  box-shadow: 0 2px 6px rgb(27 34 61 / .05);
+}
+.wa-input-box::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 6px -7px;
+  height: 55%;
+  border-radius: inherit;
+  background: var(--wh-gradient-ai-background);
+  filter: blur(16px);
+  opacity: .32;
+  pointer-events: none;
+}
+.wa-input-box:focus-within {
+  border-color: var(--orbit-color-interaction-focus);
+}
+.wa-input-box:focus-within::before { opacity: .42; }
+.wa-input-box .arco-textarea-wrapper, .wa-input-box .arco-textarea {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0;
+}
+.wa-input-box .arco-textarea { min-height: 44px; font: inherit; resize: none; }
+.wa-send-row, .wa-current-task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--wh-color-text-secondary);
+  font-size: var(--orbit-font-caption);
+  line-height: var(--orbit-line-caption);
+}
+.wa-send-row { margin-top: 4px; }
+.wa-send-row .arco-btn, .wa-current-task .arco-btn { flex: none; }
+.wa-current-task {
+  margin: -4px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--wa-hairline);
+}
+.wa-current-task strong { color: var(--color-text-1); font-weight: var(--orbit-font-weight-medium); }
+.wa-unread { justify-self: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wa-input-box::before { transition: opacity 160ms ease-out; }
+  .wa-recommendations > button, .wa-choices > button { transition: background-color 120ms ease-out; }
+  .wa-reply-status--pending > span { animation: wa-pulse 1s ease-in-out infinite; }
+  @keyframes wa-pulse { 50% { opacity: .35; } }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .wa-input-box::before { display: none; }
+}
+@media (forced-colors: active) {
+  .wa-input-box:focus-within { outline: 1px solid Highlight; outline-offset: -1px; }
+}

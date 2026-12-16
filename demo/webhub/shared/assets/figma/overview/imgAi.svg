@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="AI&#229;&#189;&#162;&#232;&#177;&#161;">
+<circle id="Ellipse 1" cx="14" cy="14" r="14" fill="url(#paint0_linear_0_758)"/>
+<path id="Vector 1 (Stroke)" d="M14.0224 5.44579C14.7734 5.02861 15.7203 5.29922 16.1376 6.0502L18.082 9.5502C18.4992 10.3012 18.2286 11.2481 17.4776 11.6654C16.7266 12.0825 15.7796 11.8119 15.3624 11.0609L13.418 7.56094C13.0008 6.80996 13.2714 5.863 14.0224 5.44579Z" fill="white"/>
+<path id="Vector 2 (Stroke)" d="M20.1388 4.2169C20.7093 3.9175 21.4147 4.13735 21.7141 4.70787L23.2495 7.63349C23.5488 8.204 23.329 8.90916 22.7585 9.20858C22.188 9.50799 21.4829 9.28829 21.1834 8.71782L19.6478 5.79218C19.3484 5.22166 19.5683 4.51632 20.1388 4.2169Z" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_758" x1="-0.00467312" y1="13.9965" x2="27.999" y2="13.9965" gradientUnits="userSpaceOnUse">
+<stop stop-color="#4152F6"/>
+<stop offset="1" stop-color="#FF84FF"/>
+</linearGradient>
+</defs>
+</svg>

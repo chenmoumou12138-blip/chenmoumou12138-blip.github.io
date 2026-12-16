@@ -1,0 +1,13 @@
+.orbit-truncated-text {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.orbit-truncated-text:focus-visible {
+  outline: 2px solid var(--orbit-color-interaction-focus);
+  outline-offset: -2px;
+  border-radius: 2px;
+}

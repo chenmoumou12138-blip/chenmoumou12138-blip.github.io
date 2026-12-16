@@ -1,0 +1,138 @@
+/* Shared page and line-tab geometry. Page-specific composition stays local. */
+body .reference-frame.orbit-shell {
+  --space-inline-xs:4px;
+  --space-inline-sm:8px;
+  --space-controls:12px;
+  --space-card:var(--orbit-card-padding);
+  --space-section-content:var(--orbit-heading-content-gap);
+  --page-padding-inline:20px;
+  --page-padding-bottom:20px;
+  --space-section:32px;
+  --tabs-content-gap:20px;
+  --tabs-height:44px;
+  --tabs-label-gap:32px;
+  --control-height:32px;
+}
+body .reference-frame.orbit-shell .frame-main>.frame-content {
+  box-sizing:border-box;
+  padding:0 var(--page-padding-inline) var(--page-padding-bottom);
+  gap:var(--tabs-content-gap);
+  flex:0 0 auto;
+  height:auto;
+  min-height:0;
+}
+/* Header structure is owned exclusively by page-header.css. */
+body .reference-frame.orbit-shell .frame-tabs {
+  box-sizing:border-box;
+  width:100%;
+  height:var(--tabs-height);
+  margin:0;
+  padding:0;
+  flex-shrink:0;
+  border-bottom:0;
+  background:linear-gradient(var(--orbit-color-border-subtle),var(--orbit-color-border-subtle)) left bottom/100% 1px no-repeat;
+}
+body .reference-frame.orbit-shell .frame-tabs .arco-tabs-header-nav {
+  height:var(--tabs-height);
+  margin:0;
+}
+body .reference-frame.orbit-shell .frame-tabs .arco-tabs-header-nav::before {
+  display:none;
+}
+body .reference-frame.orbit-shell .frame-tabs .arco-tabs-header {
+  height:var(--tabs-height);
+  margin:0;
+  padding:0;
+  vertical-align:top;
+}
+body .reference-frame.orbit-shell .frame-tabs .arco-tabs-header-wrapper {
+  box-sizing:border-box;
+  padding:0;
+}
+body .reference-frame.orbit-shell .frame-tabs .arco-tabs-header-title {
+  box-sizing:border-box;
+  height:var(--tabs-height);
+  padding:0;
+  margin:0 var(--tabs-label-gap) 0 0;
+}
+body .reference-frame.orbit-shell .frame-tabs .arco-tabs-header-title:last-child {
+  margin-right:0;
+}
+body .reference-frame.orbit-shell .frame-tabs .arco-tabs-header-title-text {
+  display:inline-flex;
+  align-items:center;
+  min-height:22px;
+  line-height:22px;
+  padding:0;
+}
+body .reference-frame.orbit-shell .frame-tabs .arco-tabs-header-title-text > span {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+body .reference-frame.orbit-shell .frame-tabs .arco-badge {
+  display:inline-flex;
+  align-items:center;
+  vertical-align:middle;
+}
+body .reference-frame.orbit-shell .frame-tabs .arco-tabs-header-ink {
+  display:block;
+  height:2px;
+  bottom:0;
+  z-index:2;
+  border:0;
+  box-shadow:none;
+}
+/* Major sections and their headings. */
+body .reference-frame.orbit-shell .products-body,
+body .reference-frame.orbit-shell .team-body,
+body .reference-frame.orbit-shell .quota-design-body,
+body .reference-frame.orbit-shell .quota-content,
+body .reference-frame.orbit-shell .contribution-page .contribution-body {
+  gap:var(--space-section);
+}
+body .reference-frame.orbit-shell .contribution-page .contribution-body { padding-bottom:0; }
+body .reference-frame.orbit-shell .quota-section { gap:var(--space-section-content); }
+body .reference-frame.orbit-shell .quota-section-title { gap:var(--space-inline-sm); }
+body .reference-frame.orbit-shell .contribution-section-header {
+  padding-left:0;
+  padding-right:0;
+  margin-bottom:var(--space-section-content);
+  gap:var(--space-card);
+}
+body .reference-frame.orbit-shell .contribution-section-header h2+p { margin-top:var(--space-inline-sm); }
+/* Only independent grid cards get gutters, not joined metric cells. */
+body .reference-frame.orbit-shell .quota-cards,
+body .reference-frame.orbit-shell .channel-metric-grid { gap:var(--space-card); }
+body .reference-frame.orbit-shell .quota-page .quota-card { padding:var(--space-card);gap:var(--space-inline-sm); }
+body .reference-frame.orbit-shell .quota-page .quota-card header { margin-bottom:var(--space-inline-sm); }
+body .reference-frame.orbit-shell .contribution-table-controls { gap:var(--space-controls); }
+/* Keep inline notices with their related content within the section rhythm. */
+.inline-notice-group {
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-section-content);
+  min-width:0;
+}
+/* Overview remains an open section layout; avoid duplicating gap and margins. */
+body .reference-frame.orbit-shell .overview-dashboard { gap:var(--space-section); }
+body .reference-frame.orbit-shell .overview-dashboard>.overview-module,
+body .reference-frame.orbit-shell .overview-dashboard>.overview-analysis-grid,
+body .reference-frame.orbit-shell .overview-dashboard>.overview-scope-note { margin-top:0;margin-bottom:0; }
+body .reference-frame.orbit-shell .overview-dashboard>.overview-scope-note { margin-bottom:calc(var(--tabs-content-gap) - var(--space-section)); }
+body .reference-frame.orbit-shell .overview-analysis-grid { column-gap:var(--tabs-content-gap); }
+body .reference-frame.orbit-shell .overview-health-detail { padding:var(--space-card); }
+body .reference-frame.orbit-shell .overview-traffic-chart { padding:var(--space-card); }
+/* Purchase form rhythm; preserve existing inputs, controls and pricing panel. */
+body .quota-purchase { gap:24px; }
+body .quota-purchase .quota-packages { gap:12px; }
+body .quota-purchase .quota-packages legend { margin-bottom:8px; }
+body .quota-purchase .quota-purchase-current,
+body .quota-purchase .quota-packages label { padding:16px; }
+@media(max-width:760px) {
+  body .reference-frame.orbit-shell {
+    --page-padding-inline:16px;
+    --page-padding-bottom:16px;
+    --space-section:28px;
+  }
+}

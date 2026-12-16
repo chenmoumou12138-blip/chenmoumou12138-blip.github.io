@@ -1,0 +1,25 @@
+/* Opt-in ProjectShell appearance, using the existing project token contract.
+   Ambient is the unchanged default. No new palette, typography or geometry scale. */
+body[arco-theme] .reference-frame.orbit-shell[data-appearance="workspace"] {
+ background:var(--color-bg-2) !important;background-image:none !important;
+}
+body[arco-theme] .reference-frame.orbit-shell[data-appearance="workspace"]::before,
+body[arco-theme] .reference-frame.orbit-shell[data-appearance="workspace"]::after {display:none !important;}
+body[arco-theme] .reference-frame.orbit-shell[data-appearance="workspace"] .frame-topbar,
+body[arco-theme] .reference-frame.orbit-shell[data-appearance="workspace"] .frame-sidebar {
+ background:var(--color-bg-2) !important;backdrop-filter:none !important;
+}
+body[arco-theme] .reference-frame.orbit-shell[data-appearance="workspace"] .frame-topbar {
+ border-bottom:1px solid var(--orbit-color-border-subtle);
+}
+body[arco-theme] .reference-frame.orbit-shell[data-appearance="workspace"] .frame-main {
+ background:var(--content-surface-background,var(--color-fill-1)) !important;
+ border:0;border-left:1px solid var(--orbit-color-border-subtle);border-radius:0 !important;
+ box-shadow:none !important;backdrop-filter:none !important;
+}
+body[arco-theme] .reference-frame.orbit-shell[data-appearance="workspace"] .frame-menu .arco-menu-selected {
+ background:var(--orbit-color-interaction-selected) !important;
+}
+@media(max-width:760px) {
+ body[arco-theme] .reference-frame.orbit-shell[data-appearance="workspace"] .frame-main {border-left:0;}
+}
