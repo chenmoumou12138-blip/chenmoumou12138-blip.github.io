@@ -1163,3 +1163,80 @@ body[arco-theme] .reference-frame.orbit-shell .frame-main .products-name > .prod
 
 /* Search fields share a width, while toolbar composition follows available space. */
 body .reference-frame.orbit-shell .frame-main .orbit-search{width:240px;max-width:100%;flex-shrink:0}
+
+/* Keep the menu, language selector and account accessible on narrow phones. */
+@media (max-width: 480px) {
+  body[arco-theme] .reference-frame.orbit-shell .frame-topbar :is(.topbar-site-context, .topbar-divider) {
+    display: none !important;
+  }
+  body[arco-theme] .reference-frame.orbit-shell .frame-topbar .mobile-menu-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  body[arco-theme] .reference-frame.orbit-shell .frame-topbar .account-control {
+    position: relative;
+    justify-content: center;
+    width: var(--orbit-hit-size-touch);
+  }
+  body[arco-theme] .reference-frame.orbit-shell .frame-topbar .account-control > .account-avatar {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+  }
+  body[arco-theme] .reference-frame.orbit-shell .frame-topbar .admin-control.arco-btn {
+    position: absolute;
+    inset: auto;
+    width: var(--orbit-hit-size-touch);
+    min-width: var(--orbit-hit-size-touch);
+    padding: 0 !important;
+    background: transparent !important;
+    overflow: hidden;
+  }
+  body[arco-theme] .reference-frame.orbit-shell .frame-topbar .admin-control.arco-btn > span {
+    display: block;
+    position: absolute;
+    opacity: 0;
+  }
+}
+
+/* Give the builder step list its own row when it competes with the account actions. */
+@media (max-width: 1150px) {
+  body .reference-frame.orbit-shell[data-appearance=builder] .frame-topbar:has(.builder-welcome-navigation) {
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+  }
+  .reference-frame.orbit-shell[data-appearance=builder] .builder-welcome-navigation {
+    max-width: 100%;
+    width: max-content;
+    margin-inline: auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+@media (max-width: 760px) {
+  body .reference-frame.orbit-shell[data-appearance=builder] .frame-topbar:has(.builder-welcome-navigation) {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 54px 40px;
+    height: 100px;
+    min-height: 100px;
+    column-gap: 4px;
+  }
+  .reference-frame.orbit-shell[data-appearance=builder] .frame-topbar:has(.builder-welcome-navigation) .topbar-center {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+  }
+  body[arco-theme] .reference-frame.orbit-shell[data-appearance=builder] .frame-topbar .mobile-menu-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+@media (max-width: 440px) {
+  .reference-frame.orbit-shell[data-appearance=builder] .frame-topbar:has(.builder-welcome-navigation) .brand-wordmark {
+    display: none;
+  }
+  .reference-frame.orbit-shell[data-appearance=builder] .builder-welcome-intro .builder-welcome-title-result {
+    font-size: min(9.2vw, 40px) !important;
+  }
+}
