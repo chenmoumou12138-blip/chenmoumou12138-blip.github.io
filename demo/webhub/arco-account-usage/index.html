@@ -1,4 +1,64 @@
 <!doctype html>
-<html lang="en-US"><head><meta name="robots" content="noindex"><script data-webhub-appearance="light">(function(){var root=document.documentElement;root.dataset.orbitTheme="light";root.style.colorScheme="light";root.style.backgroundColor="#eef1f7";})();</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html[data-orbit-theme="dark"] body{background:#171a21}html[data-orbit-theme="light"] body{background:#eef1f7}@view-transition{navigation:auto}::view-transition-group(root){animation-duration:0s}::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}</style><meta name="color-scheme" content="light"><title>Webhub · Usage &amp; Quotas</title><link rel="stylesheet" href="./dist/app.0774078700c3.css"><link rel="stylesheet" href="../shared/smooth-background.css?v=cfcd6af7705a"><script>(function(){var t=Date.now()/1000,r=document.documentElement;[["shape-a",14,3],["diffusion-a",9,2],["shape-b",19,8],["diffusion-b",12,7]].forEach(function(v){r.style.setProperty("--orbit-"+v[0]+"-delay","-"+((t+v[2])%v[1])+"s");});})();</script><link rel="preload" as="image" href="./assets/quota-banner.png"><link rel="stylesheet" href="../shared/figma-examples.css?v=264e5c3df573"><link rel="stylesheet" href="../shared/page-consistency.css?v=949715ae42b9">  <link rel="stylesheet" href="../shared/system-components.css?v=c18fc3547292">
+<html lang="en-US"><head><meta name="robots" content="noindex"><script data-webhub-appearance="light">(function(){var root=document.documentElement;root.dataset.orbitTheme="light";root.style.colorScheme="light";root.style.backgroundColor="#eef1f7";})();</script><meta charset="UTF-8">
+<script>
+// Inlined before external assets: a failed entry must not disable its own recovery.
+(() => {
+  // Registration runs alongside native module downloads. On a cold start,
+  // give the worker a short chance to claim subsequent dynamic imports.
+  try {
+    const worker = navigator.serviceWorker;
+    if (worker) {
+      const register = () => worker.register('/resource-retry.js');
+      if (worker.controller) {
+        register().catch(() => {});
+        return;
+      }
+      const registration = register().catch(async error => {
+        if (error.name !== 'TypeError') return null;
+        await new Promise(resolve => setTimeout(resolve, 400));
+        return register().catch(() => null);
+      });
+      window.portfolioTransportReady = new Promise(resolve => {
+        const done = () => {
+          clearTimeout(timer);
+          worker.removeEventListener('controllerchange', done);
+          resolve();
+        };
+        const timer = setTimeout(done, 900);
+        worker.addEventListener('controllerchange', done);
+        registration.then(result => { if (!result) done(); });
+      });
+    }
+  } catch {
+    // Some private browsing modes disallow service workers. Load normally.
+  }
+
+  // On the very first visit the parser can start loading before the worker claims
+  // this tab. Retry a failed stylesheet in place. The JS module graph, however,
+  // retains rejected imports until navigation. Only restart an unmounted entry.
+  const retried = new WeakSet();
+  let restarting = false;
+  const unmounted = () => !document.querySelector('#root > :not(.vante-boot)');
+  window.addEventListener('error', event => {
+    const node = event.target;
+    if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' &&
+        document.readyState !== 'complete' && !retried.has(node)) {
+      const href = node.href;
+      if (new URL(href).origin !== location.origin) return;
+      retried.add(node);
+      setTimeout(() => {
+        if (node.isConnected && node.href === href && !node.disabled) node.href = href;
+      }, 400);
+    }
+    if (!(node instanceof HTMLScriptElement) || !node.src || (!node.defer && node.type !== 'module') ||
+        restarting || !unmounted() || new URL(node.src).origin !== location.origin) return;
+    restarting = true;
+    if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return;
+    setTimeout(() => {
+      if (unmounted()) location.reload();
+    }, 450);
+  }, true);
+})();
+</script><meta name="viewport" content="width=device-width,initial-scale=1"><style>html[data-orbit-theme="dark"] body{background:#171a21}html[data-orbit-theme="light"] body{background:#eef1f7}@view-transition{navigation:auto}::view-transition-group(root){animation-duration:0s}::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}</style><meta name="color-scheme" content="light"><title>Webhub · Usage &amp; Quotas</title><link rel="stylesheet" href="./dist/app.0774078700c3.css"><link rel="stylesheet" href="../shared/smooth-background.css?v=cfcd6af7705a"><script>(function(){var t=Date.now()/1000,r=document.documentElement;[["shape-a",14,3],["diffusion-a",9,2],["shape-b",19,8],["diffusion-b",12,7]].forEach(function(v){r.style.setProperty("--orbit-"+v[0]+"-delay","-"+((t+v[2])%v[1])+"s");});})();</script><link rel="preload" as="image" href="./assets/quota-banner.png"><link rel="stylesheet" href="../shared/figma-examples.css?v=264e5c3df573"><link rel="stylesheet" href="../shared/page-consistency.css?v=949715ae42b9">  <link rel="stylesheet" href="../shared/system-components.css?v=c18fc3547292">
 <script src="./dist/app.f2b71e077b9b.js" defer blocking="render"></script>
 </head><body><script>document.body.setAttribute("arco-theme",document.documentElement.dataset.orbitTheme);</script><div id="root"></div></body></html>

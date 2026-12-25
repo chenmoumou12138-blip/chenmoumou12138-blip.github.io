@@ -2,11 +2,78 @@
 <html lang="zh-CN" class="dark">
   <head>
     <meta charset="UTF-8" />
+<script>
+// Inlined before external assets: a failed entry must not disable its own recovery.
+(() => {
+  // Registration runs alongside native module downloads. On a cold start,
+  // give the worker a short chance to claim subsequent dynamic imports.
+  try {
+    const worker = navigator.serviceWorker;
+    if (worker) {
+      const register = () => worker.register('/resource-retry.js');
+      if (worker.controller) {
+        register().catch(() => {});
+        return;
+      }
+      const registration = register().catch(async error => {
+        if (error.name !== 'TypeError') return null;
+        await new Promise(resolve => setTimeout(resolve, 400));
+        return register().catch(() => null);
+      });
+      window.portfolioTransportReady = new Promise(resolve => {
+        const done = () => {
+          clearTimeout(timer);
+          worker.removeEventListener('controllerchange', done);
+          resolve();
+        };
+        const timer = setTimeout(done, 900);
+        worker.addEventListener('controllerchange', done);
+        registration.then(result => { if (!result) done(); });
+      });
+    }
+  } catch {
+    // Some private browsing modes disallow service workers. Load normally.
+  }
+
+  // On the very first visit the parser can start loading before the worker claims
+  // this tab. Retry a failed stylesheet in place. The JS module graph, however,
+  // retains rejected imports until navigation. Only restart an unmounted entry.
+  const retried = new WeakSet();
+  let restarting = false;
+  const unmounted = () => !document.querySelector('#root > :not(.vante-boot)');
+  window.addEventListener('error', event => {
+    const node = event.target;
+    if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' &&
+        document.readyState !== 'complete' && !retried.has(node)) {
+      const href = node.href;
+      if (new URL(href).origin !== location.origin) return;
+      retried.add(node);
+      setTimeout(() => {
+        if (node.isConnected && node.href === href && !node.disabled) node.href = href;
+      }, 400);
+    }
+    if (!(node instanceof HTMLScriptElement) || !node.src || (!node.defer && node.type !== 'module') ||
+        restarting || !unmounted() || new URL(node.src).origin !== location.origin) return;
+    restarting = true;
+    if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return;
+    setTimeout(() => {
+      if (unmounted()) location.reload();
+    }, 450);
+  }, true);
+})();
+</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
     <meta name="theme-color" content="#0a0a0b" />
     <title>青藤万相 · 主机自适应安全平台</title>
-    <script type="module" crossorigin src="./assets/index-tUTrBcrp.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/index-tUTrBcrp.js">
+    <script type="module">
+      await window.portfolioTransportReady;
+      const entry = document.createElement('script');
+      entry.type = 'module';
+      entry.src = './assets/index-tUTrBcrp.js';
+      document.head.append(entry);
+    </script>
     <link rel="modulepreload" crossorigin href="./assets/add-dom-event-C8M2MXXT.js">
     <link rel="modulepreload" crossorigin href="./assets/root-xmguzeFB.js">
     <link rel="modulepreload" crossorigin href="./assets/early-press-D4M2P9zZ.js">

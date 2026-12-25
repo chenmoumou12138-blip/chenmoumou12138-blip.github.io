@@ -2,17 +2,83 @@
 <html lang="zh-CN" data-vante-loading>
   <head>
     <meta charset="UTF-8" />
+<script>
+// Inlined before external assets: a failed entry must not disable its own recovery.
+(() => {
+  // Registration runs alongside native module downloads. On a cold start,
+  // give the worker a short chance to claim subsequent dynamic imports.
+  try {
+    const worker = navigator.serviceWorker;
+    if (worker) {
+      const register = () => worker.register('/resource-retry.js');
+      if (worker.controller) {
+        register().catch(() => {});
+        return;
+      }
+      const registration = register().catch(async error => {
+        if (error.name !== 'TypeError') return null;
+        await new Promise(resolve => setTimeout(resolve, 400));
+        return register().catch(() => null);
+      });
+      window.portfolioTransportReady = new Promise(resolve => {
+        const done = () => {
+          clearTimeout(timer);
+          worker.removeEventListener('controllerchange', done);
+          resolve();
+        };
+        const timer = setTimeout(done, 900);
+        worker.addEventListener('controllerchange', done);
+        registration.then(result => { if (!result) done(); });
+      });
+    }
+  } catch {
+    // Some private browsing modes disallow service workers. Load normally.
+  }
+
+  // On the very first visit the parser can start loading before the worker claims
+  // this tab. Retry a failed stylesheet in place. The JS module graph, however,
+  // retains rejected imports until navigation. Only restart an unmounted entry.
+  const retried = new WeakSet();
+  let restarting = false;
+  const unmounted = () => !document.querySelector('#root > :not(.vante-boot)');
+  window.addEventListener('error', event => {
+    const node = event.target;
+    if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' &&
+        document.readyState !== 'complete' && !retried.has(node)) {
+      const href = node.href;
+      if (new URL(href).origin !== location.origin) return;
+      retried.add(node);
+      setTimeout(() => {
+        if (node.isConnected && node.href === href && !node.disabled) node.href = href;
+      }, 400);
+    }
+    if (!(node instanceof HTMLScriptElement) || !node.src || (!node.defer && node.type !== 'module') ||
+        restarting || !unmounted() || new URL(node.src).origin !== location.origin) return;
+    restarting = true;
+    if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return;
+    setTimeout(() => {
+      if (unmounted()) location.reload();
+    }, 450);
+  }, true);
+})();
+</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#090a10" />
     <meta name="description" content="青藤万相主机自适应安全平台设计案例。以订单中心的一次风险处置为例，展示安全团队与运维如何分派修复、核对变更记录并复检。" />
     <style>html:has(#root:empty){background:#090a10}</style>
     <title>青藤万相 | 陈江滔作品集</title>
-    <script type="module" crossorigin src="/assets/jsx-runtime-Wy9s6hX0.js"></script>
-    <script type="module" crossorigin src="/assets/close-button-CnxdngUA.js"></script>
-    <script type="module" crossorigin src="/assets/PortfolioBackground-CSHY-QmQ.js"></script>
-    <script type="module" crossorigin src="/assets/main-O53zjheN.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/close-button-CTNC4gzh.css">
-    <link rel="stylesheet" crossorigin href="/assets/main-DBjc-GF1.css">
+    <script type="module" crossorigin src="/assets/jsx-runtime-DyZJNswf.js"></script>
+    <script type="module" crossorigin src="/assets/react-dom-DdqeDuuV.js"></script>
+    <script type="module" crossorigin src="/assets/close-button-BBmO5uw3.js"></script>
+    <script type="module" crossorigin src="/assets/films-CyVjYZ7d.js"></script>
+    <script type="module" crossorigin src="/assets/Icons-j2CEjCim.js"></script>
+    <script type="module" crossorigin src="/assets/preload-helper-BLdHbfdN.js"></script>
+    <script type="module" crossorigin src="/assets/PortfolioBackground-D92Gn0kr.js"></script>
+    <script type="module" crossorigin src="/assets/ProjectCaseOverlay-ntQZ9Ci-.js"></script>
+    <script type="module" crossorigin src="/assets/main-DJIkJhqI.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/close-button-DoE1SVaw.css">
+    <link rel="stylesheet" crossorigin href="/assets/ProjectCaseOverlay-DzJ9wnVV.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-DHpEX-0M.css">
   </head>
   <body>
     <div id="root"></div>

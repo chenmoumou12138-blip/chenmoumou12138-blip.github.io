@@ -2,14 +2,76 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
+<script>
+// Inlined before external assets: a failed entry must not disable its own recovery.
+(() => {
+  // Registration runs alongside native module downloads. On a cold start,
+  // give the worker a short chance to claim subsequent dynamic imports.
+  try {
+    const worker = navigator.serviceWorker;
+    if (worker) {
+      const register = () => worker.register('/resource-retry.js');
+      if (worker.controller) {
+        register().catch(() => {});
+        return;
+      }
+      const registration = register().catch(async error => {
+        if (error.name !== 'TypeError') return null;
+        await new Promise(resolve => setTimeout(resolve, 400));
+        return register().catch(() => null);
+      });
+      window.portfolioTransportReady = new Promise(resolve => {
+        const done = () => {
+          clearTimeout(timer);
+          worker.removeEventListener('controllerchange', done);
+          resolve();
+        };
+        const timer = setTimeout(done, 900);
+        worker.addEventListener('controllerchange', done);
+        registration.then(result => { if (!result) done(); });
+      });
+    }
+  } catch {
+    // Some private browsing modes disallow service workers. Load normally.
+  }
+
+  // On the very first visit the parser can start loading before the worker claims
+  // this tab. Retry a failed stylesheet in place. The JS module graph, however,
+  // retains rejected imports until navigation. Only restart an unmounted entry.
+  const retried = new WeakSet();
+  let restarting = false;
+  const unmounted = () => !document.querySelector('#root > :not(.vante-boot)');
+  window.addEventListener('error', event => {
+    const node = event.target;
+    if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' &&
+        document.readyState !== 'complete' && !retried.has(node)) {
+      const href = node.href;
+      if (new URL(href).origin !== location.origin) return;
+      retried.add(node);
+      setTimeout(() => {
+        if (node.isConnected && node.href === href && !node.disabled) node.href = href;
+      }, 400);
+    }
+    if (!(node instanceof HTMLScriptElement) || !node.src || (!node.defer && node.type !== 'module') ||
+        restarting || !unmounted() || new URL(node.src).origin !== location.origin) return;
+    restarting = true;
+    if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return;
+    setTimeout(() => {
+      if (unmounted()) location.reload();
+    }, 450);
+  }, true);
+})();
+</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0a0b" />
     <meta name="description" content="陈江滔的用户体验设计经历、Proxima 设计规则与 WebHub 工作台实践。" />
     <title>关于我 | 陈江滔作品集</title>
-    <script type="module" crossorigin src="/assets/about-CdiCwoIZ.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-Wy9s6hX0.js">
-    <link rel="modulepreload" crossorigin href="/assets/close-button-CnxdngUA.js">
-    <link rel="stylesheet" crossorigin href="/assets/close-button-CTNC4gzh.css">
+    <script type="module" crossorigin src="/assets/about-C4sTlgiX.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-DyZJNswf.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-dom-DdqeDuuV.js">
+    <link rel="modulepreload" crossorigin href="/assets/close-button-BBmO5uw3.js">
+    <link rel="modulepreload" crossorigin href="/assets/Icons-j2CEjCim.js">
+    <link rel="stylesheet" crossorigin href="/assets/close-button-DoE1SVaw.css">
     <link rel="stylesheet" crossorigin href="/assets/about-ChAanayZ.css">
   </head>
   <body>
